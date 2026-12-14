@@ -119,9 +119,19 @@ export default function DevicePickerDialog(props: DevicePickerDialogProps) {
     };
 
     return (
-        <PixelDialog title="Choose your phone" onClose={props.onClose}>
-            <form onSubmit={handleSubmit} noValidate className="space-y-3">
-                <fieldset>
+        <PixelDialog
+            title="Choose your phone"
+            onClose={props.onClose}
+            layout="fill"
+        >
+            {/* Only the device list grows and scrolls; the filters, search,
+                hint and buttons keep their size and stay in view. */}
+            <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="flex min-h-0 flex-auto flex-col gap-3"
+            >
+                <fieldset className="shrink-0">
                     <legend className="mb-1 text-sm text-mist">Brand</legend>
                     <div className="flex flex-wrap gap-1.5">
                         {FILTERS.map((option) => (
@@ -151,7 +161,7 @@ export default function DevicePickerDialog(props: DevicePickerDialogProps) {
                 </fieldset>
 
                 {isCustom ? (
-                    <fieldset className="space-y-3">
+                    <fieldset className="shrink-0 space-y-3">
                         <legend className="sr-only">Custom size</legend>
                         <p id={ids.customHelp} className="text-sm text-mist">
                             Enter your phone&apos;s screen resolution in pixels,
@@ -221,7 +231,7 @@ export default function DevicePickerDialog(props: DevicePickerDialogProps) {
                     </fieldset>
                 ) : (
                     <>
-                        <div>
+                        <div className="shrink-0">
                             <label
                                 htmlFor={ids.search}
                                 className="mb-1 block text-sm text-mist"
@@ -241,11 +251,19 @@ export default function DevicePickerDialog(props: DevicePickerDialogProps) {
                                 className={INPUT_CLASS}
                             />
                         </div>
-                        <fieldset
+                        {/* A div, not a fieldset: Chrome neither sizes a
+                            fieldset's content as a flex child nor clips the
+                            positioned children of a scrolling fieldset.
+                            `relative` keeps the visually hidden radios
+                            inside this scroll area, so they cannot stretch
+                            the dialog. The group role and label replace the
+                            fieldset and legend. */}
+                        <div
                             id={ids.list}
-                            className="max-h-[42dvh] overflow-y-auto border-2 border-forest bg-midnight/40 p-1"
+                            role="group"
+                            aria-label="Phone model"
+                            className="relative min-h-32 flex-auto overflow-y-auto border-2 border-forest bg-midnight/40 px-1 pb-1"
                         >
-                            <legend className="sr-only">Phone model</legend>
                             {groups.length === 0 && (
                                 <p
                                     id={ids.empty}
@@ -311,15 +329,15 @@ export default function DevicePickerDialog(props: DevicePickerDialogProps) {
                                     })}
                                 </div>
                             ))}
-                        </fieldset>
-                        <p className="text-sm text-mist">
+                        </div>
+                        <p className="shrink-0 text-sm text-mist">
                             Phone not listed? Choose Custom size and enter its
                             screen resolution.
                         </p>
                     </>
                 )}
 
-                <div className="flex flex-wrap justify-end gap-2 pt-1 pb-2">
+                <div className="flex shrink-0 flex-wrap justify-end gap-2 pt-1">
                     <Button onClick={props.onClose}>Cancel</Button>
                     <Button
                         type="submit"
