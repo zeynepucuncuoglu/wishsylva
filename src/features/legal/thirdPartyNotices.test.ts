@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import lockfile from '../../../package-lock.json';
+import { MIT_PACKAGES, PIXELIFY_SANS } from './thirdPartyNotices';
+
+const shippedFiles = import.meta.glob<string>('/public/legal/*.txt', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+});
+const packageLicenses = import.meta.glob<string>(
+    '/node_modules/{react,react-dom,scheduler,react-reconciler,react-router,konva,react-konva,its-fine,tailwindcss}/LICENSE*',
+    { query: '?raw', import: 'default', eager: true },
+);
+const fontLicense = import.meta.glob<string>(
+    '/src/assets/fonts/PixelifySans-OFL.txt',
+    { query: '?raw', import: 'default', eager: true },
+);
+
+const lockedPackages = lockfile.packages as Record<
+    string,
+    { version?: string; license?: string } | undefined
+>;
+
+describe('third-party notices', () => {
+    it.each(MIT_PACKAGES)(
+        '$packageName matches the locked package and its license file',
+        (notice) => {
+            const locked = lockedPackages[`node_modules/${notice.packageName}`];
+            expect(locked?.version).toBe(notice.version);
+            expect(locked?.license).toBe(notice.license);
+
+            const shipped = shippedFiles[`/public${notice.licenseFile}`];
+            const original = Object.entries(packageLicenses).find(([path]) =>
+                path.startsWith(`/node_modules/${notice.packageName}/`),
+            )?.[1];
+            expect(shipped).toBeDefined();
+            expect(shipped).toBe(original);
+            for (const line of notice.copyright) {
+                expect(shipped).toContain(line);
+            }
+        },
+    );
+
+    it('ships every license file that is listed, and nothing else', () => {
+        const listed = [...MIT_PACKAGES, PIXELIFY_SANS].map(
+            (notice) => `/public${notice.licenseFile}`,
+        );
+        expect(Object.keys(shippedFiles).sort()).toEqual(listed.sort());
+    });
+
+    it('ships the Pixelify Sans license as kept next to the font', () => {
+        expect(shippedFiles[`/public${PIXELIFY_SANS.licenseFile}`]).toBe(
+            fontLicense['/src/assets/fonts/PixelifySans-OFL.txt'],
+        );
+    });
+});

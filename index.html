@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dreamboard — Vision Board Studio</title>
+        <meta
+            name="description"
+            content="Arrange your photos into a phone wallpaper vision board. Everything happens in your browser: photos never leave your device."
+        />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="theme-color" content="#061b28" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dreamboard" />
+        <meta property="og:title" content="Dreamboard — Vision Board Studio" />
+        <meta
+            property="og:description"
+            content="Arrange your photos into a phone wallpaper vision board. Photos never leave your device."
+        />
+        <meta name="twitter:card" content="summary" />
+    </head>
+    <body>
+        <div id="root">
+            <!--
+                Static loading shell, shown until the app first renders
+                (React replaces it). Mirrors LoadingScreen: keep in sync.
+            -->
+            <div
+                role="status"
+                aria-live="polite"
+                class="fixed inset-0 z-50 grid place-items-center p-6"
+            >
+                <div aria-hidden="true" class="forest-backdrop"></div>
+                <div
+                    class="loader-reveal pixel-frame pixel-shadow w-full max-w-80 space-y-2 px-5 py-4 font-pixel text-lg text-starlight"
+                    style="--reveal-delay: 400ms"
+                >
+                    <p
+                        class="flex items-center justify-center gap-2 text-center"
+                    >
+                        <svg
+                            aria-hidden="true"
+                            focusable="false"
+                            width="22"
+                            height="22"
+                            viewBox="0 0 11 11"
+                            shape-rendering="crispEdges"
+                            class="loader-twinkle shrink-0 text-glow"
+                        >
+                            <path
+                                d="M5 0h1v1h-1zM5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM2 4h7v1h-7zM0 5h11v1h-11zM2 6h7v1h-7zM4 7h3v1h-3zM4 8h3v1h-3zM5 9h1v1h-1zM5 10h1v1h-1z"
+                                fill="currentColor"
+                            ></path>
+                        </svg>
+                        <span>Opening Dreamboard…</span>
+                        <svg
+                            aria-hidden="true"
+                            focusable="false"
+                            width="22"
+                            height="22"
+                            viewBox="0 0 11 11"
+                            shape-rendering="crispEdges"
+                            class="loader-twinkle loader-twinkle-late shrink-0 text-glow"
+                        >
+                            <path
+                                d="M5 0h1v1h-1zM5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM2 4h7v1h-7zM0 5h11v1h-11zM2 6h7v1h-7zM4 7h3v1h-3zM4 8h3v1h-3zM5 9h1v1h-1zM5 10h1v1h-1z"
+                                fill="currentColor"
+                            ></path>
+                        </svg>
+                    </p>
+                    <div
+                        aria-hidden="true"
+                        class="flex gap-1 border-2 border-pine bg-midnight p-1"
+                    >
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 0"
+                        ></span>
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 1"
+                        ></span>
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 2"
+                        ></span>
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 3"
+                        ></span>
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 4"
+                        ></span>
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 5"
+                        ></span>
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 6"
+                        ></span>
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 7"
+                        ></span>
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 8"
+                        ></span>
+                        <span
+                            class="loader-chase h-2.5 flex-1 bg-moss-bright"
+                            style="--cell: 9"
+                        ></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

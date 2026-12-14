@@ -1,0 +1,320 @@
+@import 'tailwindcss';
+
+/*
+ * Pixelify Sans (SIL OFL 1.1, see THIRD_PARTY_NOTICES.md): self-hosted
+ * variable font, Latin subset, 12 kB. Text stays visible in the fallback
+ * font while it loads.
+ */
+@font-face {
+    font-family: 'Pixelify Sans';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('./assets/fonts/PixelifySans-latin-wght.woff2')
+        format('woff2-variations');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Dreamboard design tokens — Enchanted Forest / Retro Pixel Art.
+ * Every color pair used for text is ≥ 4.5:1 (WCAG AA); see the comments.
+ */
+@theme {
+    /* Surfaces */
+    --color-midnight: #061b28; /* page / fallback */
+    --color-deep-teal: #0d333c; /* panel surface */
+    --color-forest: #285d48; /* selected / secondary surface */
+    /* Accents and text */
+    --color-moss: #91b66b; /* primary button (midnight text: 7.6:1) */
+    --color-moss-bright: #a9cc80; /* primary hover */
+    --color-starlight: #e7d99a; /* text (9.5:1 on deep teal, 5.4:1 on forest) */
+    --color-mist: #b9c7a0; /* secondary text (7.5:1 on deep teal) */
+    --color-ember: #f2a27e; /* errors (6.6:1 on deep teal) */
+    --color-glow: #e9c46a; /* warnings (8.1:1 on deep teal) */
+    --color-pine: #5e8a6e; /* quiet borders */
+
+    --font-display:
+        'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua',
+        Georgia, ui-serif, serif;
+    /* Panel headings, buttons and tool labels. */
+    --font-pixel:
+        'Pixelify Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-body:
+        system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+        sans-serif;
+}
+
+@layer base {
+    html {
+        /* Fallback behind the decorative artwork. */
+        background-color: var(--color-midnight);
+        color: var(--color-starlight);
+        font-family: var(--font-body);
+        color-scheme: dark;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-starlight);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+    }
+}
+
+/*
+ * Pixel-stepped frames: 9×9 SVG nine-slices (generated) with two-step
+ * chamfered corners and layered rings — outer line, dark gap, inner line —
+ * around a baked-in fill. Hex values mirror the tokens above (data URIs
+ * cannot read CSS variables). Panels draw 3 CSS px per art pixel, buttons 2.
+ */
+@layer components {
+    .pixel-frame,
+    .pixel-frame-dark,
+    .pixel-frame-quiet,
+    .pixel-frame-active {
+        border-style: solid;
+        border-width: 12px;
+        border-image-slice: 4 fill;
+        border-image-repeat: stretch;
+        background-clip: padding-box;
+    }
+
+    /* Small frames (thumbnails, compact cards): 2 CSS px per art pixel. */
+    .pixel-frame-sm {
+        border-width: 8px;
+    }
+
+    .pixel-button-primary,
+    .pixel-button-secondary,
+    .pixel-button-danger {
+        border-style: solid;
+        border-width: 8px;
+        border-image-slice: 4 fill;
+        border-image-repeat: stretch;
+        background-clip: padding-box;
+        filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.55));
+    }
+
+    .pixel-button-primary:enabled:hover,
+    .pixel-button-secondary:enabled:hover,
+    .pixel-button-danger:enabled:hover,
+    a.pixel-button-primary:hover,
+    a.pixel-button-secondary:hover {
+        filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.55)) brightness(1.15);
+    }
+
+    /* Press: the button drops into its shadow by two pixels (instant, no
+       transition, like a pixel-art sprite). */
+    .pixel-button-primary:enabled:active,
+    .pixel-button-secondary:enabled:active,
+    .pixel-button-danger:enabled:active,
+    a.pixel-button-primary:active,
+    a.pixel-button-secondary:active {
+        transform: translate(2px, 2px);
+        filter: drop-shadow(1px 1px 0 rgb(0 0 0 / 0.55)) brightness(0.95);
+    }
+
+    /* Unavailable main action: a muted frame instead of a faded one, so it
+       reads as "not yet" rather than broken. */
+    .pixel-button-primary:disabled {
+        border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%235e8a6e' d='M3 0h3v1h-3zM1 1h2v1h-2zM6 1h2v1h-2zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h2v1h-2zM6 7h2v1h-2zM3 8h3v1h-3z'/%3E%3Cpath fill='%23061b28' d='M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3z'/%3E%3Cpath fill='%23285d48' d='M3 2h3v1h-3zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/%3E%3Cpath fill='%230d333c' fill-opacity='0.92' d='M3 3h3v1h-3zM3 4h3v1h-3zM3 5h3v1h-3z'/%3E%3C/svg%3E");
+        color: var(--color-mist);
+        filter: none;
+    }
+
+    .pixel-frame {
+        border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23e7d99a' d='M3 0h3v1h-3zM1 1h2v1h-2zM6 1h2v1h-2zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h2v1h-2zM6 7h2v1h-2zM3 8h3v1h-3z'/%3E%3Cpath fill='%23061b28' d='M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3z'/%3E%3Cpath fill='%2391b66b' d='M3 2h3v1h-3zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/%3E%3Cpath fill='%230d333c' fill-opacity='0.94' d='M3 3h3v1h-3zM3 4h3v1h-3zM3 5h3v1h-3z'/%3E%3C/svg%3E");
+    }
+
+    .pixel-frame-dark {
+        border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%2391b66b' d='M3 0h3v1h-3zM1 1h2v1h-2zM6 1h2v1h-2zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h2v1h-2zM6 7h2v1h-2zM3 8h3v1h-3z'/%3E%3Cpath fill='%23061b28' d='M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3z'/%3E%3Cpath fill='%23285d48' d='M3 2h3v1h-3zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/%3E%3Cpath fill='%23061b28' fill-opacity='0.88' d='M3 3h3v1h-3zM3 4h3v1h-3zM3 5h3v1h-3z'/%3E%3C/svg%3E");
+    }
+
+    .pixel-frame-quiet {
+        border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%235e8a6e' d='M3 0h3v1h-3zM1 1h2v1h-2zM6 1h2v1h-2zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h2v1h-2zM6 7h2v1h-2zM3 8h3v1h-3z'/%3E%3Cpath fill='%23061b28' d='M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3z'/%3E%3Cpath fill='%23285d48' d='M3 2h3v1h-3zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/%3E%3Cpath fill='%23061b28' fill-opacity='0.6' d='M3 3h3v1h-3zM3 4h3v1h-3zM3 5h3v1h-3z'/%3E%3C/svg%3E");
+    }
+
+    .pixel-frame-active {
+        border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23e7d99a' d='M3 0h3v1h-3zM1 1h2v1h-2zM6 1h2v1h-2zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h2v1h-2zM6 7h2v1h-2zM3 8h3v1h-3z'/%3E%3Cpath fill='%23061b28' d='M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3z'/%3E%3Cpath fill='%2391b66b' d='M3 2h3v1h-3zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/%3E%3Cpath fill='%23285d48' d='M3 3h3v1h-3zM3 4h3v1h-3zM3 5h3v1h-3z'/%3E%3C/svg%3E");
+    }
+
+    .pixel-button-primary {
+        border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23e7d99a' d='M3 0h3v1h-3zM1 1h2v1h-2zM6 1h2v1h-2zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h2v1h-2zM6 7h2v1h-2zM3 8h3v1h-3z'/%3E%3Cpath fill='%23061b28' d='M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3z'/%3E%3Cpath fill='%23c9dd9f' d='M3 2h3v1h-3zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/%3E%3Cpath fill='%2391b66b' d='M3 3h3v1h-3zM3 4h3v1h-3zM3 5h3v1h-3z'/%3E%3C/svg%3E");
+    }
+
+    .pixel-button-secondary {
+        border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%2391b66b' d='M3 0h3v1h-3zM1 1h2v1h-2zM6 1h2v1h-2zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h2v1h-2zM6 7h2v1h-2zM3 8h3v1h-3z'/%3E%3Cpath fill='%23061b28' d='M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3z'/%3E%3Cpath fill='%23285d48' d='M3 2h3v1h-3zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/%3E%3Cpath fill='%230d333c' d='M3 3h3v1h-3zM3 4h3v1h-3zM3 5h3v1h-3z'/%3E%3C/svg%3E");
+    }
+
+    .pixel-button-danger {
+        border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23f2a27e' d='M3 0h3v1h-3zM1 1h2v1h-2zM6 1h2v1h-2zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM1 7h2v1h-2zM6 7h2v1h-2zM3 8h3v1h-3z'/%3E%3Cpath fill='%23061b28' d='M3 1h3v1h-3zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h3v1h-3z'/%3E%3Cpath fill='%235e3a2e' d='M3 2h3v1h-3zM2 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3z'/%3E%3Cpath fill='%230d333c' d='M3 3h3v1h-3zM3 4h3v1h-3zM3 5h3v1h-3z'/%3E%3C/svg%3E");
+    }
+
+    /* Hard pixel shadow that follows the stepped corners. */
+    .pixel-shadow {
+        filter: drop-shadow(5px 5px 0 rgb(0 0 0 / 0.5));
+    }
+
+    /*
+     * Decorative night-forest artwork, fixed behind the page. CSS only:
+     * never part of the board or the exported wallpaper.
+     */
+    .forest-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-color: var(--color-midnight);
+        background-image:
+            linear-gradient(
+                to bottom,
+                rgb(6 27 40 / 0.25),
+                rgb(6 27 40 / 0.45) 60%,
+                rgb(6 27 40 / 0.7)
+            ),
+            url('./assets/backgrounds/forest-night.webp');
+        background-size: cover;
+        background-position: center bottom;
+        background-repeat: no-repeat;
+    }
+
+    /* Editor: the same artwork, subdued so photos stay the focus. */
+    .forest-backdrop-subdued {
+        background-image:
+            radial-gradient(
+                ellipse at center,
+                rgb(6 27 40 / 0.55),
+                rgb(6 27 40 / 0.78) 75%
+            ),
+            url('./assets/backgrounds/forest-night.webp');
+    }
+
+    /*
+     * Fireflies: a few square glow pixels over the backdrop. Opacity and
+     * transform only (composited, no layout or paint per frame), stepped
+     * like sprite animation. Static and dim when motion is reduced.
+     */
+    .firefly {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--color-glow);
+        box-shadow: 0 0 0 2px rgb(233 196 106 / 0.22);
+        opacity: 0;
+        animation:
+            firefly-glow var(--firefly-duration, 6s) steps(6, end)
+                var(--firefly-delay, 0s) infinite,
+            firefly-drift calc(var(--firefly-duration, 6s) * 2) steps(10, end)
+                var(--firefly-delay, 0s) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .firefly {
+            animation: none;
+            opacity: 0.45;
+        }
+    }
+
+    /*
+     * Loading indicators (PixelLoader). Opacity only, stepped. The reveal
+     * delay hides waits too short to notice, then a 4-step fade (160ms)
+     * keeps a brief appearance soft. The delay is not motion, so it also
+     * applies when motion is reduced (the fade becomes instant). Everything
+     * else is static then.
+     */
+    .loader-reveal {
+        animation: loader-reveal 160ms steps(4, end) var(--reveal-delay, 300ms)
+            both;
+    }
+
+    .loader-chase {
+        animation: loader-chase 1.2s steps(1, end) infinite;
+        /* Negative: already running when it appears, never all lit. */
+        animation-delay: calc(var(--cell, 0) * 120ms - 1.2s);
+    }
+
+    .loader-current {
+        animation: loader-blink 0.8s steps(1, end) infinite;
+    }
+
+    .loader-twinkle {
+        animation: loader-blink 1.6s steps(1, end) infinite;
+    }
+
+    .loader-twinkle-late {
+        animation-delay: 0.8s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .loader-chase,
+        .loader-current,
+        .loader-twinkle {
+            animation: none;
+        }
+        /* A still pattern that reads as "in progress", not "complete". */
+        .loader-chase:not(:nth-child(3n + 1)) {
+            opacity: 0.3;
+        }
+        .loader-current {
+            opacity: 0.6;
+        }
+    }
+}
+
+@keyframes loader-reveal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* A lit cell, then dark: staggered per cell, three cells travel together. */
+@keyframes loader-chase {
+    0% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 0.25;
+    }
+}
+
+@keyframes loader-blink {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes firefly-glow {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.9;
+    }
+}
+
+@keyframes firefly-drift {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(var(--firefly-dx, 12px), var(--firefly-dy, -16px));
+    }
+}

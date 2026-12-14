@@ -1,0 +1,20 @@
+# Cloudflare Pages response headers (copied to the build output).
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# SPA routing needs no rule: without a top-level 404.html, Pages serves
+# index.html for paths that match no file. Do not add a 404.html.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Build files have content hashes in their names, so they never change.
+# Everything else (index.html, icons, license texts) keeps the Pages
+# default, revalidated on every visit, so a deploy is picked up at once.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
