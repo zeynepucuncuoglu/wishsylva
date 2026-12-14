@@ -10,13 +10,11 @@ import Button from '../../components/ui/Button';
 import ForestBackdrop from '../../components/ui/ForestBackdrop';
 import LoadingScreen from '../../components/ui/LoadingScreen';
 import PixelPanel from '../../components/ui/PixelPanel';
-import { createId } from '../../core/ids/createId';
-import type { PhotoAsset } from '../../core/images/types';
-import type { ProjectDocument } from '../../core/persistence/records';
 import { useBoard } from '../board/useBoard';
 import { useHistory } from '../history/useHistory';
 import { usePhotos } from '../photos/usePhotos';
 import { openDatabase } from './database';
+import { createNewProject, type ProjectToOpen } from './newProject';
 import {
     ProjectContext,
     type PersistenceStatus,
@@ -43,14 +41,6 @@ interface Session {
     readonly name: string;
     readonly createdAt: number;
     readonly deviceId: string | null;
-}
-
-interface ProjectToOpen {
-    readonly document: ProjectDocument;
-    readonly assets: readonly PhotoAsset[];
-    /** Null for a project that has never been saved. */
-    readonly revision: number | null;
-    readonly orphanAssetIds: readonly string[];
 }
 
 interface LoadFailure {
@@ -183,7 +173,7 @@ export default function ProjectProvider(props: ProjectProviderProps) {
                 return;
             }
             if (store === null) {
-                open(null, emptyProject(null));
+                open(null, createNewProject());
                 return;
             }
             try {
@@ -200,7 +190,7 @@ export default function ProjectProvider(props: ProjectProviderProps) {
                     open(store, result);
                     setRestoreNotice(restoreNoticeFor(result));
                 } else if (result.kind === 'not-found') {
-                    open(store, emptyProject(null));
+                    open(store, createNewProject());
                 } else {
                     setFailure({ reason: 'unreadable', store });
                 }
@@ -406,8 +396,9 @@ export default function ProjectProvider(props: ProjectProviderProps) {
                 return recheck;
             }
             // Saved by autosave right away, which also makes it the project
-            // restored on the next visit.
-            open(session.store, emptyProject(session.deviceId));
+            // restored on the next visit. It starts without a device, even
+            // if the current project has one: the user chooses again.
+            open(session.store, createNewProject());
             setRestoreNotice(null);
             return { success: true };
         },
@@ -509,7 +500,7 @@ export default function ProjectProvider(props: ProjectProviderProps) {
                                 </Button>
                                 <Button
                                     onClick={() =>
-                                        open(failure.store, emptyProject(null))
+                                        open(failure.store, createNewProject())
                                     }
                                 >
                                     Start a new project (keeps the saved one)
@@ -529,27 +520,6 @@ export default function ProjectProvider(props: ProjectProviderProps) {
     }
 
     return <ProjectContext value={value}>{props.children}</ProjectContext>;
-}
-
-function emptyProject(deviceId: string | null): ProjectToOpen {
-    const now = Date.now();
-    return {
-        revision: null,
-        orphanAssetIds: [],
-        assets: [],
-        document: {
-            id: createId(),
-            name: `Vision board · ${new Date(now).toLocaleString(undefined, {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-            })}`,
-            deviceId,
-            createdAt: now,
-            assetIds: [],
-            placements: [],
-            seenAssetIds: [],
-        },
-    };
 }
 
 function restoreNoticeFor(

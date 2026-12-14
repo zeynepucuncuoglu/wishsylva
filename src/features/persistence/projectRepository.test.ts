@@ -258,6 +258,51 @@ describe('IndexedDbProjectStore', () => {
         expect(loaded.kind === 'loaded' && loaded.unreadableAssets).toBe(0);
     });
 
+    it('keeps the device id of every project exactly as saved', async () => {
+        // Registry, custom, unknown (e.g. from a newer release) and unset:
+        // restoring never replaces or drops the stored device.
+        const deviceIds = [
+            'iphone-12',
+            'custom-1080x2400',
+            'phone-from-the-future',
+            null,
+        ];
+        for (const [index, deviceId] of deviceIds.entries()) {
+            const id = `d${index}`;
+            await store.saveProject({
+                document: document(id, [], { deviceId }),
+                expectedRevision: 0,
+                putAssets: [],
+                deleteAssetIds: [],
+            });
+            const loaded = await store.loadProject(id);
+            expect(loaded.kind === 'loaded' && loaded.document.deviceId).toBe(
+                deviceId,
+            );
+        }
+    });
+
+    it('keeps the device id when a restored project is saved again', async () => {
+        await store.saveProject({
+            document: document('p1', [], { deviceId: 'galaxy-s25' }),
+            expectedRevision: 0,
+            putAssets: [],
+            deleteAssetIds: [],
+        });
+        const first = await store.loadProject('p1');
+        if (first.kind !== 'loaded') throw new Error('not loaded');
+        await store.saveProject({
+            document: { ...first.document, name: 'Renamed' },
+            expectedRevision: first.revision,
+            putAssets: [],
+            deleteAssetIds: [],
+        });
+        const second = await store.loadProject('p1');
+        expect(second.kind === 'loaded' && second.document.deviceId).toBe(
+            'galaxy-s25',
+        );
+    });
+
     it('remembers the open project', async () => {
         await store.setCurrentProjectId('p9');
         expect(await store.getCurrentProjectId()).toBe('p9');
