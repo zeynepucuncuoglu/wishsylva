@@ -42,7 +42,11 @@ export default function LicensesPage() {
             <h2>Wishsylva</h2>
             <p>
                 Wishsylva&apos;s source code is available under the{' '}
-                {SITE_INFO.projectLicense}.
+                {SITE_INFO.projectLicense}.{' '}
+                <a href={SITE_INFO.projectLicenseFile}>
+                    Full license text
+                    <span className="sr-only"> for Wishsylva</span>
+                </a>
             </p>
             <p>
                 Source code:{' '}

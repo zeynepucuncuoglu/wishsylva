@@ -183,9 +183,16 @@ Issues and pull requests are welcome. Please:
 
 ## License
 
-The project license has not been chosen yet; GPL-3.0 is proposed. Until a
-LICENSE file is added to this repository, no license is granted to use,
-copy or distribute the code.
+Copyright © 2026 [TO BE PROVIDED: copyright holder].
+
+The Wishsylva source code is licensed under the GNU General Public License,
+version 3 only (GPL-3.0-only). See [LICENSE](LICENSE) for the full text.
+
+The forest background (`src/assets/backgrounds/forest-night.webp`) is an
+AI-generated image created using ChatGPT. It is not covered by the GPL;
+its terms are listed separately in THIRD_PARTY_NOTICES.md. No exclusive
+copyright is claimed in it, and no guarantee is given that it is free of
+third-party rights.
 
 Third-party software, the font and their licenses are listed in
 THIRD_PARTY_NOTICES.md and on the app's license page (`/licenses`).

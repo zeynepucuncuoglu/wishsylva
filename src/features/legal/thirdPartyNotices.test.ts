@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import projectLicense from '../../../LICENSE?raw';
 import lockfile from '../../../package-lock.json';
+import { SITE_INFO } from './siteInfo';
 import { MIT_PACKAGES, PIXELIFY_SANS } from './thirdPartyNotices';
 
 const shippedFiles = import.meta.glob<string>('/public/legal/*.txt', {
@@ -42,10 +44,21 @@ describe('third-party notices', () => {
     );
 
     it('ships every license file that is listed, and nothing else', () => {
-        const listed = [...MIT_PACKAGES, PIXELIFY_SANS].map(
-            (notice) => `/public${notice.licenseFile}`,
-        );
+        const listed = [
+            ...[...MIT_PACKAGES, PIXELIFY_SANS].map(
+                (notice) => notice.licenseFile,
+            ),
+            SITE_INFO.projectLicenseFile,
+        ].map((file) => `/public${file}`);
         expect(Object.keys(shippedFiles).sort()).toEqual(listed.sort());
+    });
+
+    it("ships Wishsylva's own license as an unmodified copy of LICENSE", () => {
+        const shipped = shippedFiles[`/public${SITE_INFO.projectLicenseFile}`];
+        expect(shipped).toBeDefined();
+        expect(shipped).toBe(projectLicense);
+        expect(shipped).toContain('GNU GENERAL PUBLIC LICENSE');
+        expect(shipped).toContain('Version 3, 29 June 2007');
     });
 
     it('ships the Pixelify Sans license as kept next to the font', () => {

@@ -53,5 +53,8 @@ the app's stylesheet.
 - Pixel icons, frames, sprigs, the loader and the favicon are drawn in code
   for Wishsylva (`src/components/ui/Icon.tsx`, `PixelArt.tsx`,
   `src/index.css`, `public/favicon.svg`).
-- Forest background (`src/assets/backgrounds/forest-night.webp`): origin
-  and license to be confirmed before release (see RELEASE_CHECKLIST.md).
+- Forest background (`src/assets/backgrounds/forest-night.webp`): an
+  AI-generated image created using ChatGPT for this project. No exclusive
+  copyright is claimed in it, and no guarantee is given that it is free of
+  third-party rights. It is not covered by the source code license
+  (GPL-3.0-only). Its terms: [TO BE PROVIDED: artwork license terms].

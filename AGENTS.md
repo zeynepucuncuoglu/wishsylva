@@ -87,8 +87,11 @@ decorations. Never pixelate user photos.
 Avoid new dependencies. Any new runtime dependency needs a compatible
 licence, an entry in `src/features/legal/thirdPartyNotices.ts`, its licence
 text in `public/legal/`, and an update to `THIRD_PARTY_NOTICES.md` (the
-notices test checks these against the lockfile). The project licence is not
-final yet; do not add a LICENSE file or claim a licence until it is.
+notices test checks these against the lockfile). The source code is
+GPL-3.0-only (`LICENSE`, unmodified GNU text; the app serves an identical
+copy at `public/legal/GPL-3.0.txt`, checked by a test). The forest background is
+AI-generated artwork with separate terms: never describe it as covered by
+the GPL or claim exclusive copyright in it.
 
 ## Commands
 
