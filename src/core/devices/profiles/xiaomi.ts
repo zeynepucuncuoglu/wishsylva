@@ -13,11 +13,14 @@ import { defineDevice } from './define';
 
 /**
  * Xiaomi, Redmi and POCO phones, newest first within each line.
- * Resolutions as stated on Xiaomi's official regional spec pages
- * (verified 2026-12-14; the long side is written first).
+ * Resolutions as stated on Xiaomi's official spec pages (the long side is
+ * written first). POCO models cite POCO's official site, po.co, where the
+ * values were read on 2026-12-15. See RELEASE_CHECKLIST.md for how each
+ * value was verified.
  */
 const SA = 'https://www.mi.com/sa-en/product/';
 const UK = 'https://www.mi.com/uk/product/';
+const POCO = 'https://www.po.co/global/product/';
 
 const xiaomi = (
     id: string,
@@ -60,12 +63,12 @@ export const xiaomiDevices: readonly DeviceProfile[] = [
         RES_1080x2400,
         `${SA}redmi-note-14/specs/`,
     ),
-    xiaomi('poco-f7', 'POCO F7', RES_1280x2772, `${UK}poco-f7/specs/`),
+    xiaomi('poco-f7', 'POCO F7', RES_1280x2772, `${POCO}poco-f7/specs/`),
     xiaomi(
         'poco-x7-pro',
         'POCO X7 Pro',
         RES_1220x2712,
-        `${SA}poco-x7-pro/specs/`,
+        `${POCO}poco-x7-pro/specs/`,
     ),
-    xiaomi('poco-x7', 'POCO X7', RES_1220x2712, `${UK}poco-x7/specs/`),
+    xiaomi('poco-x7', 'POCO X7', RES_1220x2712, `${POCO}poco-x7/specs/`),
 ];

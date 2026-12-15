@@ -78,6 +78,8 @@ describe('device registry by brand', () => {
             'samsung.com',
             'google.com',
             'mi.com',
+            // POCO is a Xiaomi brand; po.co is its official site.
+            'po.co',
             'oneplus.com',
         ];
         for (const device of deviceProfiles) {

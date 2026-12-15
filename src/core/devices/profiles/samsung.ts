@@ -102,6 +102,8 @@ export const samsungDevices: readonly DeviceProfile[] = [
         'galaxy-z-fold7-cover',
         'Galaxy Z Fold7 (cover screen)',
         RES_1080x2520,
-        'https://www.samsung.com/uk/smartphones/galaxy-z-fold7/specs/',
+        // Samsung's spec pages render the cover screen only with JavaScript;
+        // the official launch release lists it: "(2520 x 1080, 21:9)".
+        'https://news.samsung.com/us/samsung-galaxy-z-fold7-raising-the-bar-for-smartphones/',
     ),
 ];
