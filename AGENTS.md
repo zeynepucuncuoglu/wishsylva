@@ -90,8 +90,12 @@ text in `public/legal/`, and an update to `THIRD_PARTY_NOTICES.md` (the
 notices test checks these against the lockfile). The source code is
 GPL-3.0-only (`LICENSE`, unmodified GNU text; the app serves an identical
 copy at `public/legal/GPL-3.0.txt`, checked by a test). The forest background is
-AI-generated artwork with separate terms: never describe it as covered by
-the GPL or claim exclusive copyright in it.
+AI-generated artwork with separate terms (`ARTWORK-TERMS.md`): never
+describe it as covered by the GPL or claim exclusive copyright in it.
+ZezeBuilds is the individual developer's public pseudonym, not a company
+or legal entity: never present it as one, and never add the developer's
+legal name to the repository or the app. `public/legal/ARTWORK-TERMS.txt`
+must stay an identical copy of `ARTWORK-TERMS.md` (checked by a test).
 
 ## Commands
 

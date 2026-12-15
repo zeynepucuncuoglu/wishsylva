@@ -6,12 +6,21 @@
 export const PLACEHOLDER = 'TO BE PROVIDED';
 
 export const SITE_INFO = {
-    /** Person or organization responsible for the website. */
-    operatorName: `[${PLACEHOLDER}: operator name]`,
-    /** How people can contact the operator about privacy. */
-    contactEmail: `[${PLACEHOLDER}: contact email]`,
-    /** Country whose law the operator is subject to, if relevant. */
-    operatorLocation: `[${PLACEHOLDER}: operator country]`,
+    /**
+     * Legal identification of the operator required by privacy law (KVKK,
+     * GDPR), if any, beyond the pseudonym. Unresolved pending legal review:
+     * a pseudonym does not by itself satisfy these requirements.
+     */
+    operatorIdentification: `[${PLACEHOLDER}: legal operator identification, pending legal review]`,
+    /**
+     * Public pseudonym of the individual developer and operator. Not a
+     * registered company or separate legal entity: never present it as one.
+     */
+    developerName: 'ZezeBuilds',
+    /** Public contact for privacy questions and support. */
+    contactEmail: 'zezebuilds@gmail.com',
+    /** Country whose law the operator is subject to. */
+    operatorLocation: 'Türkiye',
     /** Date the privacy policy takes effect, e.g. "1 February 2027". */
     privacyEffectiveDate: `[${PLACEHOLDER}: effective date]`,
     /** Public source code repository. */
@@ -20,10 +29,15 @@ export const SITE_INFO = {
     projectLicense: 'GNU General Public License, version 3 only (GPL-3.0-only)',
     /** Unmodified copy of LICENSE, served with the app (checked by a test). */
     projectLicenseFile: '/legal/GPL-3.0.txt',
-    /** Origin and license of the forest background artwork. */
-    // Kept separate from the source code license until its terms are
-    // approved. Do not claim exclusive copyright in it.
-    backgroundArtworkCredit: `an AI-generated image created using ChatGPT. No exclusive copyright is claimed in it, and no guarantee is given that it is free of third-party rights. It is not covered by the source code license; its terms are [${PLACEHOLDER}: artwork license terms]`,
+    /** Unmodified copy of ARTWORK-TERMS.md, served with the app (checked by a test). */
+    artworkTermsFile: '/legal/ARTWORK-TERMS.txt',
+    /**
+     * Origin and terms of the forest background artwork (ARTWORK-TERMS.md).
+     * Separate from the source code license. Do not claim exclusive
+     * copyright in it.
+     */
+    backgroundArtworkCredit:
+        'an AI-generated image created using ChatGPT. It is not covered by the source code license. It may be used, copied, modified and distributed as part of Wishsylva and works based on it, under separate artwork terms (ARTWORK-TERMS.md). No exclusive copyright is claimed in it, and it is provided without any guarantee that it is free of third-party rights',
 } as const;
 
 /** Hosting provider named in the privacy policy. */

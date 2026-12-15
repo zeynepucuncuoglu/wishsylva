@@ -63,7 +63,11 @@ export default function LicensesPage() {
             <p>
                 The pixel icons, frames and decorations were created for
                 Wishsylva. Forest background:{' '}
-                {SITE_INFO.backgroundArtworkCredit}.
+                {SITE_INFO.backgroundArtworkCredit}.{' '}
+                <a href={SITE_INFO.artworkTermsFile}>
+                    Artwork terms
+                    <span className="sr-only"> for the forest background</span>
+                </a>
             </p>
 
             <h2>Font</h2>

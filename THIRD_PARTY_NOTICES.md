@@ -57,4 +57,4 @@ the app's stylesheet.
   AI-generated image created using ChatGPT for this project. No exclusive
   copyright is claimed in it, and no guarantee is given that it is free of
   third-party rights. It is not covered by the source code license
-  (GPL-3.0-only). Its terms: [TO BE PROVIDED: artwork license terms].
+  (GPL-3.0-only); its separate terms are in ARTWORK-TERMS.md.

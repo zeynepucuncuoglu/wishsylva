@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import artworkTerms from '../../../ARTWORK-TERMS.md?raw';
 import projectLicense from '../../../LICENSE?raw';
 import lockfile from '../../../package-lock.json';
 import { SITE_INFO } from './siteInfo';
@@ -49,6 +50,7 @@ describe('third-party notices', () => {
                 (notice) => notice.licenseFile,
             ),
             SITE_INFO.projectLicenseFile,
+            SITE_INFO.artworkTermsFile,
         ].map((file) => `/public${file}`);
         expect(Object.keys(shippedFiles).sort()).toEqual(listed.sort());
     });
@@ -59,6 +61,13 @@ describe('third-party notices', () => {
         expect(shipped).toBe(projectLicense);
         expect(shipped).toContain('GNU GENERAL PUBLIC LICENSE');
         expect(shipped).toContain('Version 3, 29 June 2007');
+    });
+
+    it('ships the artwork terms as an unmodified copy of ARTWORK-TERMS.md', () => {
+        const shipped = shippedFiles[`/public${SITE_INFO.artworkTermsFile}`];
+        expect(shipped).toBeDefined();
+        expect(shipped).toBe(artworkTerms);
+        expect(shipped).toContain('# Forest background artwork: terms');
     });
 
     it('ships the Pixelify Sans license as kept next to the font', () => {

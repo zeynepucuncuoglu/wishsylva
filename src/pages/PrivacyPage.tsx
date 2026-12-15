@@ -33,9 +33,13 @@ export default function PrivacyPage() {
 
             <h2>Who is responsible</h2>
             <p>
-                This website is operated by {SITE_INFO.operatorName} (
-                {SITE_INFO.operatorLocation}). For privacy questions, contact{' '}
-                {SITE_INFO.contactEmail}.
+                Wishsylva is developed, and this website is operated, by{' '}
+                {SITE_INFO.developerName}, the public pseudonym of an individual
+                developer based in {SITE_INFO.operatorLocation}.{' '}
+                {SITE_INFO.developerName} is not a company or other legal
+                entity. Operator identification:{' '}
+                {SITE_INFO.operatorIdentification}. For privacy questions or
+                support, contact {SITE_INFO.contactEmail}.
             </p>
 
             <h2>Your photos</h2>

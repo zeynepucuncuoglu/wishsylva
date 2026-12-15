@@ -181,18 +181,26 @@ Issues and pull requests are welcome. Please:
 5. Stored-data changes need a schema version bump and a migration; see
    RELEASE_CHECKLIST.md.
 
+## Contact
+
+Wishsylva is free, with no advertisements, analytics or accounts. It is
+developed by ZezeBuilds, the public pseudonym of an individual developer
+in Türkiye (not a company).
+Questions, privacy requests and support: zezebuilds@gmail.com.
+
 ## License
 
-Copyright © 2026 [TO BE PROVIDED: copyright holder].
+Copyright © 2026 ZezeBuilds (pseudonym of the individual developer).
 
 The Wishsylva source code is licensed under the GNU General Public License,
 version 3 only (GPL-3.0-only). See [LICENSE](LICENSE) for the full text.
 
 The forest background (`src/assets/backgrounds/forest-night.webp`) is an
 AI-generated image created using ChatGPT. It is not covered by the GPL;
-its terms are listed separately in THIRD_PARTY_NOTICES.md. No exclusive
-copyright is claimed in it, and no guarantee is given that it is free of
-third-party rights.
+it has its own terms in [ARTWORK-TERMS.md](ARTWORK-TERMS.md), which allow
+it to be used, copied, modified and distributed as part of Wishsylva and
+works based on it. No exclusive copyright is claimed in it, and no
+guarantee is given that it is free of third-party rights.
 
 Third-party software, the font and their licenses are listed in
 THIRD_PARTY_NOTICES.md and on the app's license page (`/licenses`).
