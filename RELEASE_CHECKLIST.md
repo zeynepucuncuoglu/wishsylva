@@ -21,8 +21,10 @@ order. Unchecked items in a phase block the phases after it.
 - [ ] Privacy policy (`src/pages/PrivacyPage.tsx`) reviewed for the
       operator's jurisdiction (for example GDPR information duties if the
       operator or users are in the EU/UK).
-- [ ] Name and domain: "Dreamboard" is a working name; check it and the
-      domain before publishing.
+- [ ] Name and domain: the product is now named Wishsylva (package and
+      proposed GitHub repository `wishsylva`). A preliminary availability
+      search passed; formal trademark and domain checks are still pending.
+      No domain, repository URL or contact email has been chosen yet.
 - [ ] Accessibility sign-off: accept for launch that the editor canvas is
       pointer/touch only and its content is not exposed to screen readers
       (documented in README.md). Do not claim full WCAG compliance.
@@ -69,9 +71,8 @@ Flip cover screens; Z Fold6 and Z Fold8 cover screens.
       (`git config user.email <id>+<user>@users.noreply.github.com`) and
       rewrite the author of the existing local commits to it before the
       first push. Check with `git log --format='%an <%ae>'`.
-- [ ] package.json: decide the package name (currently
-      `vision-board-maker`) and version (currently `0.0.0`); add the
-      `license` field (phase 1).
+- [ ] package.json: the name is `wishsylva`; decide the release version
+      (currently `0.0.0`) and add the `license` field (phase 1).
 - [ ] README.md: replace "The project license has not been chosen yet"
       with the chosen licence; keep the HEIC, privacy and accessibility
       sections accurate.
@@ -173,9 +174,9 @@ source maps must be listed in `src/features/legal/thirdPartyNotices.ts`
 (Tailwind CSS is listed too: it ships as CSS, so it is not in the maps).
 
 ```sh
-npx vite build --sourcemap --outDir /tmp/dreamboard-sourcemap
-grep -ohE 'node_modules/(@[^/"]+/)?[^/"]+' /tmp/dreamboard-sourcemap/assets/*.map | sort -u
-rm -rf /tmp/dreamboard-sourcemap
+npx vite build --sourcemap --outDir /tmp/wishsylva-sourcemap
+grep -ohE 'node_modules/(@[^/"]+/)?[^/"]+' /tmp/wishsylva-sourcemap/assets/*.map | sort -u
+rm -rf /tmp/wishsylva-sourcemap
 
 npm run build
 find dist -name '*.wasm' -o -name '*.map'                 # must print nothing

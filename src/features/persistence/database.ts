@@ -4,6 +4,9 @@
  * The database version changes only when stores or indexes change; record
  * contents are versioned separately (CURRENT_SCHEMA_VERSION in records.ts).
  */
+// Storage identifiers below predate the Wishsylva name and must never be
+// renamed: browsers key saved projects by them, so a new name would hide
+// every existing project.
 export const DATABASE_NAME = 'vision-board-maker';
 export const DATABASE_VERSION = 1;
 

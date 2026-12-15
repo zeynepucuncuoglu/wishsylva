@@ -32,7 +32,7 @@ export default function PageErrorScreen(props: { readonly error: unknown }) {
                 <div className="space-y-3">
                     <p role="alert">
                         {isChunkLoadError(props.error)
-                            ? 'Part of Dreamboard could not be downloaded. Check your internet connection, then reload. If Dreamboard was just updated, reloading loads the new version.'
+                            ? 'Part of Wishsylva could not be downloaded. Check your internet connection, then reload. If Wishsylva was just updated, reloading loads the new version.'
                             : 'Something went wrong while showing this page. Reloading usually fixes it.'}
                     </p>
                     <div className="pixel-frame-quiet pixel-frame-sm px-3 py-1">

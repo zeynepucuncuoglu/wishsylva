@@ -39,9 +39,9 @@ export default function LicensesPage() {
     const source = SITE_INFO.sourceCodeUrl;
     return (
         <LegalPageLayout title="Licenses and credits">
-            <h2>Dreamboard</h2>
+            <h2>Wishsylva</h2>
             <p>
-                Dreamboard&apos;s source code is available under the{' '}
+                Wishsylva&apos;s source code is available under the{' '}
                 {SITE_INFO.projectLicense}.
             </p>
             <p>
@@ -58,7 +58,7 @@ export default function LicensesPage() {
             <h2>Artwork</h2>
             <p>
                 The pixel icons, frames and decorations were created for
-                Dreamboard. Forest background:{' '}
+                Wishsylva. Forest background:{' '}
                 {SITE_INFO.backgroundArtworkCredit}.
             </p>
 
@@ -69,7 +69,7 @@ export default function LicensesPage() {
 
             <h2>Open-source software</h2>
             <p>
-                Dreamboard includes the following software, each under the MIT
+                Wishsylva includes the following software, each under the MIT
                 License. The copyright notices are listed below; each full
                 license text is linked.
             </p>

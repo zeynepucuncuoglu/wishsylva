@@ -108,7 +108,7 @@ export default function ExportDialog(props: ExportDialogProps) {
                 return; // Cancelled or dialog closed.
             }
             if (result.success) {
-                const fileName = `vision-board-${device.id}-${width}x${height}.png`;
+                const fileName = `wishsylva-${device.id}-${width}x${height}.png`;
                 const file = new File([result.blob], fileName, {
                     type: 'image/png',
                 });
@@ -147,7 +147,10 @@ export default function ExportDialog(props: ExportDialogProps) {
 
     const share = async (file: File) => {
         try {
-            await navigator.share({ files: [file], title: 'Wallpaper' });
+            await navigator.share({
+                files: [file],
+                title: 'Wishsylva wallpaper',
+            });
         } catch (error) {
             // AbortError: the user closed the share sheet.
             if (!(

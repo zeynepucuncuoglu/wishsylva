@@ -2,7 +2,7 @@ import Icon from './Icon';
 import PixelArt from './PixelArt';
 
 /**
- * "Dreamboard" wordmark (working name). Not a heading. `compact` is the
+ * "Wishsylva" wordmark with its tagline. Not a heading. `compact` is the
  * small editor-header version without the botanical frame.
  */
 export default function Logo(props: { readonly compact?: boolean }) {
@@ -14,10 +14,10 @@ export default function Logo(props: { readonly compact?: boolean }) {
                         name="sparkle"
                         className="hidden text-glow sm:block"
                     />
-                    Dreamboard
+                    Wishsylva
                 </span>
                 <span className="mt-0.5 hidden text-[0.65rem] tracking-[0.2em] text-mist uppercase sm:block sm:pl-6">
-                    Vision board studio
+                    Where your dreams take root
                 </span>
             </span>
         );
@@ -39,11 +39,11 @@ export default function Logo(props: { readonly compact?: boolean }) {
             <div className="pixel-frame-dark pixel-shadow flex flex-col items-center px-3 py-1 text-center sm:px-6">
                 <span className="flex items-center gap-2 font-display text-2xl text-starlight sm:gap-3 sm:text-4xl">
                     <Icon name="sparkle" className="text-glow" />
-                    Dreamboard
+                    Wishsylva
                     <Icon name="sparkle" className="text-glow" />
                 </span>
-                <span className="text-xs tracking-[0.3em] text-mist uppercase">
-                    Vision board studio
+                <span className="text-xs tracking-[0.15em] text-balance text-mist uppercase sm:tracking-[0.3em]">
+                    Where your dreams take root
                 </span>
             </div>
         </div>

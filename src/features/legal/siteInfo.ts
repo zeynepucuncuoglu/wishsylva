@@ -16,7 +16,7 @@ export const SITE_INFO = {
     privacyEffectiveDate: `[${PLACEHOLDER}: effective date]`,
     /** Public source code repository. */
     sourceCodeUrl: `[${PLACEHOLDER}: source code URL]`,
-    /** Dreamboard's own license, once chosen. */
+    /** Wishsylva's own license, once chosen. */
     projectLicense: `[${PLACEHOLDER}: project license]`,
     /** Origin and license of the forest background artwork. */
     backgroundArtworkCredit: `[${PLACEHOLDER}: background artwork origin and license]`,

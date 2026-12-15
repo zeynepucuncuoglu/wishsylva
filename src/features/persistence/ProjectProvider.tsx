@@ -516,7 +516,7 @@ export default function ProjectProvider(props: ProjectProviderProps) {
     if (session === null) {
         // Same label as the HTML shell (index.html), so nothing changes on
         // screen between the two.
-        return <LoadingScreen label="Opening Dreamboard…" />;
+        return <LoadingScreen label="Opening Wishsylva…" />;
     }
 
     return <ProjectContext value={value}>{props.children}</ProjectContext>;

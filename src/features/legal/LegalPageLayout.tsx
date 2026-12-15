@@ -12,7 +12,7 @@ export default function LegalPageLayout(props: {
 }) {
     useEffect(() => {
         const previous = document.title;
-        document.title = `${props.title} · Dreamboard`;
+        document.title = `${props.title} · Wishsylva`;
         window.scrollTo(0, 0);
         return () => {
             document.title = previous;
@@ -26,7 +26,7 @@ export default function LegalPageLayout(props: {
                 <Logo compact />
                 <Link to="/" className={buttonClassName('secondary', 'md')}>
                     <Icon name="chevron-left" />
-                    Back to Dreamboard
+                    Back to Wishsylva
                 </Link>
             </header>
             <main className="mx-auto max-w-3xl px-4 pt-6 pb-12">

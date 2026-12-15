@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for coding agents working on Dreamboard. Read the actual
+Guidance for coding agents working on Wishsylva. Read the actual
 implementation before making architectural assumptions. The project is in
 final release preparation: prefer stability, correctness, privacy and
 shipping over refactoring or new features.
@@ -42,6 +42,10 @@ accounts, analytics, advertising, tracking or third-party requests.
 - Undo/redo is session-only, 50 steps, one step per completed gesture.
 - Raise/Lower move past the nearest overlapping photo; they are disabled
   when they would have no effect.
+- Storage identifiers predate the Wishsylva name and must never be renamed:
+  the IndexedDB database `vision-board-maker`, its stores, index and keys
+  (`src/features/persistence/database.ts`). Renaming them would hide every
+  saved project.
 - Stored-data changes require bumping `CURRENT_SCHEMA_VERSION` and adding a
   migration in `src/core/persistence/records.ts`, with a test that opens
   data from the previous version. Never rewrite records in place.

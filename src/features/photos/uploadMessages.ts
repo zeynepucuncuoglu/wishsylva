@@ -26,7 +26,7 @@ export function describeUploadFailure(reason: UploadFailureReason): string {
         case 'working-copy-failed':
             return "This image couldn't be prepared for editing.";
         case 'heic-unsupported':
-            return "This browser can't open HEIC photos. Open Dreamboard in Safari, or save the photo as JPEG and add it again.";
+            return "This browser can't open HEIC photos. Open Wishsylva in Safari, or save the photo as JPEG and add it again.";
         default: {
             const unhandled: never = reason;
             throw new Error(`Unhandled upload failure reason: ${unhandled}`);

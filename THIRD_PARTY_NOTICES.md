@@ -1,7 +1,7 @@
 # Third-party notices
 
 Software and assets from third parties that are distributed with
-Dreamboard's production build. The same list is shown to users on the
+Wishsylva's production build. The same list is shown to users on the
 app's license page (`/licenses`). Full license texts are served with the
 app from `/legal/`; the files live in `public/legal/` and are copied
 unmodified from each package.
@@ -46,12 +46,12 @@ the app's stylesheet.
   `src/assets/fonts/PixelifySans-OFL.txt`. The font may be bundled with
   software but not sold on its own, and a modified version may not use the
   name "Pixelify Sans". The OFL covers the font only, not the rest of
-  Dreamboard.
+  Wishsylva.
 
 ## Artwork
 
 - Pixel icons, frames, sprigs, the loader and the favicon are drawn in code
-  for Dreamboard (`src/components/ui/Icon.tsx`, `PixelArt.tsx`,
+  for Wishsylva (`src/components/ui/Icon.tsx`, `PixelArt.tsx`,
   `src/index.css`, `public/favicon.svg`).
 - Forest background (`src/assets/backgrounds/forest-night.webp`): origin
   and license to be confirmed before release (see RELEASE_CHECKLIST.md).

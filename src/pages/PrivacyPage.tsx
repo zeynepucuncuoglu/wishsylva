@@ -17,16 +17,16 @@ export default function PrivacyPage() {
             <h2>Summary</h2>
             <ul>
                 <li>
-                    Dreamboard runs entirely in your web browser. Your photos
-                    are processed on your device and are never uploaded to us or
-                    to anyone else.
+                    Wishsylva runs entirely in your web browser. Your photos are
+                    processed on your device and are never uploaded to us or to
+                    anyone else.
                 </li>
                 <li>
                     Your projects are saved only in this browser on this device.
                     There are no accounts and no cloud storage.
                 </li>
                 <li>
-                    Dreamboard uses no cookies, no analytics, no advertising and
+                    Wishsylva uses no cookies, no analytics, no advertising and
                     no tracking.
                 </li>
             </ul>
@@ -42,13 +42,13 @@ export default function PrivacyPage() {
             <p>
                 When you add photos, your browser reads, resizes and displays
                 them on your device. Making a wallpaper also happens on your
-                device. Dreamboard has no server that receives photos, and the
+                device. Wishsylva has no server that receives photos, and the
                 app makes no network requests with your photos or project data.
             </p>
 
             <h2>What is stored on your device</h2>
             <p>
-                So that your work is still there when you come back, Dreamboard
+                So that your work is still there when you come back, Wishsylva
                 saves it in your browser&apos;s built-in storage (IndexedDB) for
                 this website. This storage stays on your device. It contains:
             </p>
@@ -85,9 +85,8 @@ export default function PrivacyPage() {
             <ul>
                 <li>when your device is running out of storage space;</li>
                 <li>
-                    in Safari, after about seven days without visiting
-                    Dreamboard (not when it is added to the iPhone or iPad home
-                    screen);
+                    in Safari, after about seven days without visiting Wishsylva
+                    (not when it is added to the iPhone or iPad home screen);
                 </li>
                 <li>
                     when you close a private or incognito window, or if storage
@@ -95,8 +94,8 @@ export default function PrivacyPage() {
                 </li>
             </ul>
             <p>
-                Dreamboard asks your browser to keep its data persistently,
-                which makes deletion under low storage less likely. Your browser
+                Wishsylva asks your browser to keep its data persistently, which
+                makes deletion under low storage less likely. Your browser
                 decides whether to allow this; some may ask you first. Because
                 saved projects can be lost, export the wallpapers you want to
                 keep.
@@ -109,15 +108,15 @@ export default function PrivacyPage() {
                 original photos (such as the location). Downloading saves it to
                 your device. If you choose to share it, your device&apos;s share
                 menu sends it to the app or person you pick; from then on, that
-                app&apos;s own terms and privacy policy apply. Dreamboard does
+                app&apos;s own terms and privacy policy apply. Wishsylva does
                 not receive a copy.
             </p>
 
             <h2>Hosting</h2>
             <p>
                 The website is delivered by {HOSTING.provider}. As with any
-                website, when your browser downloads Dreamboard&apos;s files,
-                the hosting provider processes technical information needed to
+                website, when your browser downloads Wishsylva&apos;s files, the
+                hosting provider processes technical information needed to
                 deliver them and to protect the service from abuse, such as your
                 IP address, browser type, the address requested and the time.
                 This never includes your photos or projects, which stay on your
@@ -132,13 +131,13 @@ export default function PrivacyPage() {
                 .
             </p>
             <p>
-                All of Dreamboard&apos;s files, including its font, come from
+                All of Wishsylva&apos;s files, including its font, come from
                 this website; no other services are contacted.
             </p>
 
             <h2>Changes to this policy</h2>
             <p>
-                If Dreamboard changes how it handles information, this page will
+                If Wishsylva changes how it handles information, this page will
                 be updated and the effective date above changed.
             </p>
 

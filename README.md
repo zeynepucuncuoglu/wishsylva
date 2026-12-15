@@ -1,11 +1,11 @@
-# Dreamboard
+# Wishsylva
 
-Dreamboard turns your photos into a phone wallpaper vision board. Add the
+_Where your dreams take root._
+
+Wishsylva turns your photos into a phone wallpaper vision board. Add the
 photos that represent your goals, arrange them on a life-size phone screen,
 and export a wallpaper at the phone's exact resolution. Everything happens
 in your browser: there is no account, no server and no upload.
-
-"Dreamboard" is a working name.
 
 ## Features
 
@@ -144,10 +144,10 @@ iOS Safari, Android Chrome, desktop Safari and Firefox is still to be done
 
 ## HEIC photos
 
-Dreamboard does not include a HEIC decoder. HEIC/HEIF photos (the default
+Wishsylva does not include a HEIC decoder. HEIC/HEIF photos (the default
 iPhone camera format) work only in browsers that can decode them natively,
-such as Safari on recent Apple devices. In other browsers, Dreamboard
-recognizes the file and asks the user to open Dreamboard in Safari or to
+such as Safari on recent Apple devices. In other browsers, Wishsylva
+recognizes the file and asks the user to open Wishsylva in Safari or to
 save the photo as JPEG first. iPhones usually convert photos to JPEG when
 sharing them, or when the camera format is set to "Most Compatible".
 
@@ -169,7 +169,7 @@ Issues and pull requests are welcome. Please:
 
 1. Open an issue first for anything larger than a small fix, so the
    approach can be agreed on.
-2. Keep Dreamboard local-first: no analytics, tracking, external services
+2. Keep Wishsylva local-first: no analytics, tracking, external services
    or uploads of user data.
 3. Avoid new dependencies unless they are clearly needed; new runtime
    dependencies must have a license compatible with the project license
