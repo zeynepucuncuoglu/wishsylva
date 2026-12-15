@@ -5,23 +5,28 @@ order. Unchecked items in a phase block the phases after it.
 
 ## 1. Decisions (operator)
 
-- [ ] Project licence: GPL-3.0-only is proposed. Once approved, add the
-      full licence text as `LICENSE`, set `"license": "GPL-3.0-only"` in
-      package.json, update the License section of README.md and set
-      `projectLicense` in `src/features/legal/siteInfo.ts`.
+- [ ] Project licence: GPL-3.0-only, prepared and awaiting final approval.
+      Done: `LICENSE` (unmodified text of https://www.gnu.org/licenses/gpl-3.0.txt,
+      674 lines), `"license": "GPL-3.0-only"` in package.json and
+      package-lock.json, the License section of README.md, `projectLicense`
+      in `src/features/legal/siteInfo.ts`, and an identical copy served at
+      `/legal/GPL-3.0.txt`, linked from the Licenses page (checked by a
+      test). Still needed: the copyright
+      holder for the README notice.
 - [ ] Forest background (`src/assets/backgrounds/forest-night.webp`):
-      generated with ChatGPT. Record its provenance in
-      THIRD_PARTY_NOTICES.md and `backgroundArtworkCredit` in `siteInfo.ts`,
-      without claiming guaranteed exclusive copyright. Confirm the
-      generator's terms allow redistribution in a public repository and on
-      the website; if not, replace the image.
-- [ ] Operator details: fill in every `TO BE PROVIDED` value in
-      `src/features/legal/siteInfo.ts` (operator name, country, contact
-      email, privacy policy effective date, source code URL).
+      documented as an AI-generated image created using ChatGPT, with no
+      claim of exclusive copyright and no guarantee that it is free of
+      third-party rights (README.md, THIRD_PARTY_NOTICES.md,
+      `backgroundArtworkCredit`). It is excluded from the GPL. Still
+      needed: approve its terms (replace the "artwork license terms"
+      placeholder) and confirm that ChatGPT's terms allow redistribution in
+      a public repository and on the website; if not, replace the image.
+- [ ] Operator information: fill in every placeholder listed under
+      "Remaining placeholders" below.
 - [ ] Privacy policy (`src/pages/PrivacyPage.tsx`) reviewed for the
       operator's jurisdiction (for example GDPR information duties if the
       operator or users are in the EU/UK).
-- [ ] Name and domain: the product is now named Wishsylva (package and
+- [ ] Name and domain: the product is named Wishsylva (package and
       proposed GitHub repository `wishsylva`). A preliminary availability
       search passed; formal trademark and domain checks are still pending.
       No domain, repository URL or contact email has been chosen yet.
@@ -29,37 +34,41 @@ order. Unchecked items in a phase block the phases after it.
       pointer/touch only and its content is not exposed to screen readers
       (documented in README.md). Do not claim full WCAG compliance.
 
+### Remaining placeholders
+
+`grep -rn "TO BE PROVIDED" src README.md THIRD_PARTY_NOTICES.md` lists
+them. As of version 1.0.0:
+
+| Where                                   | Value needed                                     |
+| --------------------------------------- | ------------------------------------------------ |
+| `siteInfo.ts` `operatorName`            | Person or organisation operating the website     |
+| `siteInfo.ts` `operatorLocation`        | Operator's country                               |
+| `siteInfo.ts` `contactEmail`            | Contact email for privacy questions              |
+| `siteInfo.ts` `privacyEffectiveDate`    | Date the privacy policy takes effect             |
+| `siteInfo.ts` `sourceCodeUrl`           | Public GitHub repository URL                     |
+| `siteInfo.ts` `backgroundArtworkCredit` | Approved terms for the forest background artwork |
+| THIRD_PARTY_NOTICES.md, Artwork         | Same artwork terms                               |
+| README.md, License                      | Copyright holder                                 |
+
 ## 2. Device registry
 
-116 profiles, each citing an official source. Spot-check on 2026-12-14
-(cited pages fetched and compared; no value was found to be wrong):
+116 profiles. Every value was compared with an official manufacturer
+source on 2026-12-14/15; no value was found to be wrong.
 
-- [x] Apple: 15 of 32 models checked against their cited pages (iPhone
-      18 Pro/Pro Max, Air, 17, 17e, 17 Pro Max, 16e, 16, 15 Plus, 14 Plus,
-      13 mini, 12, SE 3rd gen, 11, 11 Pro): all match.
-- [x] Samsung S series (21 models, developer emulator-skin page) and S24,
-      S24+, S24 Ultra (Samsung UK comparison page): all match.
-- [x] Samsung A series (18) and Z Flip4–Flip8 (6, emulator-skin page):
-      all match. The page does not label which screen; the values are the
-      main screens.
-- [x] Google Pixel (20 models, Pixel tech specs page): all match; 10 were
-      read verbatim, 10 only via a summary of the page.
-- [ ] Galaxy Z Fold7 cover screen (1080 × 2520): **not confirmed.** The
-      cited Samsung UK specs page shows no display values without
-      JavaScript, and the Samsung Z emulator-skin page lists the Fold7 only
-      with 1968 × 2184 (its main screen). Confirm on an official page in a
-      browser, or remove the profile (users can use Custom size).
-- [ ] Xiaomi, Redmi and POCO (11 models): not confirmed; mi.com refused
-      automated requests. Check each cited page in a browser.
-- [ ] OnePlus 15 and 15R: not confirmed; the cited pages load their specs
-      with JavaScript. Check in a browser. (OnePlus 13 and 13R match.)
-- [ ] Pixel values read only via a summary (11 Pro, 11, 10 Pro XL, 10 Pro,
-      10a, 10 Pro Fold outer, 9 Pro, 9, 8 Pro, 8a, 7): confirm in a
-      browser.
-- [ ] Apple models not in the sample (17 Pro, 16 Pro Max, 16 Pro,
-      16 Plus, 15 Pro Max, 15 Pro, 15, 14 Pro Max, 14 Pro, 14, 13 Pro Max,
-      13 Pro, 13, 12 Pro Max, 12 Pro, 12 mini, 11 Pro Max): optional
-      check.
+| Profiles                                                                         | Evidence                                                                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Apple, 32                                                                        | Cited Apple Tech Specs pages, read verbatim                                                                                                                                                                                                                                                       |
+| Samsung S and A series, Z Flip4–Flip8, 45                                        | Samsung developer Galaxy Emulator Skin pages, read verbatim (main screens)                                                                                                                                                                                                                        |
+| Samsung S24, S24+, S24 Ultra, 3                                                  | Samsung UK comparison page, read verbatim                                                                                                                                                                                                                                                         |
+| Samsung Galaxy Z Fold7 cover screen, 1                                           | Samsung US Newsroom launch release, read verbatim: "(2520 x 1080, 21:9)". Now the cited source; Samsung's spec pages show it only with JavaScript                                                                                                                                                 |
+| Google Pixel, 20                                                                 | Google Pixel tech specs page, read verbatim                                                                                                                                                                                                                                                       |
+| POCO F7, X7 Pro, X7, 3                                                           | Official po.co spec pages, read verbatim. Now the cited sources                                                                                                                                                                                                                                   |
+| OnePlus 13, 13R, 2                                                               | Cited OnePlus spec pages, read verbatim                                                                                                                                                                                                                                                           |
+| Xiaomi 17, 15T Pro, 15T, 15 Ultra, 15; Redmi Note 15, Note 14 Pro 5G, Note 14; 8 | Confirmed by the operator on official Xiaomi spec pages (mi.com, global and UK) on 2026-12-15. mi.com refuses automated requests (HTTP 403), so these were not re-read automatically. The profiles cite Xiaomi's regional (Saudi Arabia, UK) pages for the same models                            |
+| OnePlus 15, 15R, 2                                                               | **Weaker evidence.** Supported by indexed official OnePlus content (search results quoting oneplus.com spec pages: 2772 × 1272 and 2800 × 1272), but direct retrieval of the spec pages was incomplete because they render specs with JavaScript. Re-check in a browser before launch if possible |
+
+- [ ] Optional: re-check OnePlus 15 and 15R on their spec pages in a
+      browser and record the result here.
 
 Not covered by the registry (Custom size): Motorola, Nothing and other
 brands; Redmi Note 15 Pro; iPhone Duo; foldable inner screens; Galaxy Z
@@ -67,23 +76,26 @@ Flip cover screens; Z Fold6 and Z Fold8 cover screens.
 
 ## 3. Repository preparation
 
-- [ ] Git author privacy: configure the GitHub noreply email
-      (`git config user.email <id>+<user>@users.noreply.github.com`) and
-      rewrite the author of the existing local commits to it before the
-      first push. Check with `git log --format='%an <%ae>'`.
-- [ ] package.json: the name is `wishsylva`; decide the release version
-      (currently `0.0.0`) and add the `license` field (phase 1).
-- [ ] README.md: replace "The project license has not been chosen yet"
-      with the chosen licence; keep the HEIC, privacy and accessibility
-      sections accurate.
+- [x] package.json and package-lock.json: name `wishsylva`, version
+      `1.0.0`, licence `GPL-3.0-only`; `"private": true` prevents
+      accidental npm publication.
+- [ ] Git author privacy (needs approval, rewrites local history): 1. On GitHub, Settings → Emails: enable "Keep my email addresses
+      private" (and "Block command line pushes that expose my email").
+      GitHub shows the noreply address
+      (`<id>+<username>@users.noreply.github.com`). 2. In this repository:
+      `git config user.email "<noreply address>"` 3. Before the first push only, reset the author of every local
+      commit: `git rebase --root --exec "git commit --amend --no-edit --reset-author"` 4. Check: `git log --format='%an <%ae> | %cn <%ce>' | sort -u` shows
+      only the intended identities (the `Co-Authored-By` trailers are
+      not author fields).
 - [ ] Clean install and every check passes (section "Commands" below).
 - [ ] Bundle check passes (section "Commands" below).
 - [ ] `grep -rl "TO BE PROVIDED" dist` finds nothing after `npm run build`.
 
 ## 4. Public repository audit
 
-Run on a fresh clone of the local repository, before creating the GitHub
-repository.
+Run on a fresh clone of the local repository, after the author rewrite and
+before creating the GitHub repository:
+`git clone <path to this repository> /tmp/wishsylva-audit`.
 
 - [ ] `git log --all --format='%an <%ae>%n%cn <%ce>' | sort -u` shows
       only the intended public identities.
@@ -98,20 +110,50 @@ repository.
 - [ ] No GitHub Actions, issue templates or other files that publish data
       or contact external services unless reviewed.
 
-## 5. GitHub publication
+## 5. GitHub publication (needs approval)
 
-- [ ] Create the public repository from the audited local repository
-      only (never from another project directory).
-- [ ] Push `main`; confirm the repository shows the licence, README and
-      the expected file list.
-- [ ] Set `sourceCodeUrl` in `siteInfo.ts` to the repository URL if it was
-      not known before.
+1. [ ] Create an **empty** public repository named `wishsylva` (no README,
+       licence or .gitignore, so the first push does not conflict), either
+       on github.com → New repository, or with the GitHub CLI from this
+       directory: `gh repo create wishsylva --public --source . --remote origin`.
+       Never create it from another project directory.
+2. [ ] If created on the website: `git remote add origin <repository URL>`.
+3. [ ] `git push -u origin main`.
+4. [ ] On GitHub, confirm: the licence is detected as GPL-3.0, README
+       renders, the file list matches the audited clone, the commit
+       authors show the noreply identity.
+5. [ ] Repository settings: description ("Make your dreams your
+       wallpaper." or similar), website URL once known; consider enabling
+       private vulnerability reporting.
+6. [ ] Set `sourceCodeUrl` in `siteInfo.ts` to the repository URL, commit,
+       and push.
 
-## 6. Staging deployment (Cloudflare Pages)
+## 6. Staging deployment on Cloudflare Pages (needs approval)
 
-- [ ] Build command `npm run build`, output directory `dist`, Node 24.
-- [ ] Never deploy a build made with `--sourcemap` (source maps contain
-      local file paths).
+Recommended: Pages Git integration, so Cloudflare builds from the public
+repository (no local build output, no source maps).
+
+1. [ ] Cloudflare dashboard → Workers & Pages → Create → Pages → Connect
+       to Git; authorise access to the `wishsylva` repository only.
+2. [ ] Build settings: framework preset None, build command
+       `npm run build`, build output directory `dist`, root directory
+       empty, production branch `main`.
+3. [ ] Environment variable `NODE_VERSION` = `24` (the repository also has
+       `.nvmrc`); check the Node version in the first build log.
+4. [ ] The first deployment is served at `https://<project>.pages.dev`.
+       It is public: until the placeholders are filled in and the launch
+       is approved, use it only for verification, or restrict it with
+       Cloudflare Access.
+5. [ ] Do not add a custom domain yet.
+
+Alternative (direct upload, no Git integration): build locally with
+`npm ci && npm run build`, confirm the bundle check, then
+`npx wrangler pages deploy dist --project-name <project>`. This downloads
+the Wrangler CLI at run time; it is not a project dependency. Never upload
+a build made with `--sourcemap`.
+
+Checks on the staging URL:
+
 - [ ] `curl -I https://<staging>/` and `curl -I https://<staging>/editor`
       both return the headers from `public/_headers` (Cloudflare's docs do
       not say whether the SPA fallback response gets them).
@@ -138,10 +180,11 @@ repository.
 - [ ] VoiceOver pass (iOS and macOS) of the welcome page, dialogs, legal
       pages and recovery screen.
 
-## 8. Production launch
+## 8. Production launch (needs approval)
 
-- [ ] Custom domain: HTTPS only (Always Use HTTPS); decide on HSTS. No
-      Cache Rules for HTML.
+- [ ] Custom domain (once chosen): Pages project → Custom domains → add
+      it; HTTPS only (Always Use HTTPS); decide on HSTS. No Cache Rules
+      for HTML.
 - [ ] Repeat the phase 6 header, cache, CSP and cookie checks on the
       production domain.
 - [ ] Optional: `og:url`, `og:image` and a canonical link in
@@ -149,7 +192,8 @@ repository.
       exists yet).
 - [ ] Smoke test on production: upload, edit, export, share, reload,
       saved projects.
-- [ ] Tag the release commit.
+- [ ] Tag the release commit: `git tag -a v1.0.0 -m "Wishsylva 1.0.0"`,
+      `git push origin v1.0.0`.
 
 ## Ongoing rules
 
