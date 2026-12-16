@@ -83,11 +83,11 @@ export default function PrivacyPage() {
             <p>
                 So that your work is still there when you come back, Wishsylva
                 saves it in your browser&apos;s built-in storage (IndexedDB) for
-                this website. Wishsylva does not send it anywhere, and the
-                operator cannot see or access it. Anyone who can use this
-                browser profile on this device can open it, and it may be
-                included in backups you make of your device or browser. It
-                contains:
+                this website. Wishsylva does not send it anywhere and gives the
+                operator no access to it. It is not encrypted by Wishsylva.
+                Anyone who can use this browser profile on this device can open
+                it, and it may be included in backups you make of your device or
+                browser. It contains:
             </p>
             <ul>
                 <li>
@@ -164,10 +164,9 @@ export default function PrivacyPage() {
                 hosting provider processes technical information needed to
                 deliver them and to protect the service from abuse, such as your
                 IP address, browser type, the address requested and the time.
-                This never includes your photos or projects, which stay on your
-                device. This website is set up without the Cloudflare features
-                that place cookies on visitors&apos; devices, such as bot
-                protection. See{' '}
+                Wishsylva does not send your photos or projects to it. This
+                website is set up without the Cloudflare features that place
+                cookies on visitors&apos; devices, such as bot protection. See{' '}
                 <ExternalLink href={HOSTING.privacyPolicyUrl}>
                     Cloudflare&apos;s privacy policy
                 </ExternalLink>
@@ -249,8 +248,8 @@ export default function PrivacyPage() {
                 decision-making (Articles 15 to 22).
             </p>
             <p>
-                Data that exists only in your browser is under your control: you
-                can delete it yourself, and the operator cannot access it.
+                Data that exists only in your browser can be deleted by you at
+                any time; Wishsylva gives the operator no access to it.
             </p>
 
             <h2>How to make a request</h2>

@@ -315,7 +315,7 @@ the backups.
 2. [ ] Create an **empty** public repository named `wishsylva`: no README,
        licence or .gitignore, so the first push does not conflict.
        Website: github.com → New repository. Or GitHub CLI:
-       `gh repo create wishsylva --public --description "Make your dreams your wallpaper."`
+       `gh repo create wishsylva --public --description "A browser-based vision board and wallpaper maker. Make your dreams your wallpaper."`
        (without `--source`/`--push`, so nothing is pushed yet).
 3. [ ] `git remote add origin https://github.com/<owner>/wishsylva.git`
        (`<owner>`: the developer's personal GitHub username)

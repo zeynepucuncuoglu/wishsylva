@@ -2,10 +2,13 @@
 
 _Where your dreams take root._
 
-Wishsylva turns your photos into a phone wallpaper vision board. Add the
-photos that represent your goals, arrange them on a life-size phone screen,
-and export a wallpaper at the phone's exact resolution. Everything happens
-in your browser: there is no account, no server and no upload.
+A browser-based vision board and wallpaper maker. Make your dreams your
+wallpaper.
+
+Add the photos that represent your goals, arrange them on a life-size
+phone screen, and export a wallpaper at the phone's exact resolution.
+Wishsylva runs in the browser, with no accounts; photos are processed and
+saved in the browser rather than sent to a server.
 
 ## Features
 
@@ -61,7 +64,7 @@ or shift it (for example for the clock, widgets, parallax or a different
 home-screen layout). Keep important photos away from the very top and
 bottom of the screen.
 
-## Privacy and local-first design
+## How photos and projects are handled
 
 - Photos are decoded, resized and rendered in the browser with its own
   image decoders and canvas. The app makes no network requests with photos
@@ -78,7 +81,11 @@ bottom of the screen.
   provider (Cloudflare) processes connection data; support emails go to a
   Gmail mailbox. The privacy policy covers both.
 
-The in-app privacy policy (`/privacy`) describes this for users.
+The in-app privacy policy (`/privacy`) describes this for users,
+including its limits: for example, saved projects are not encrypted by
+Wishsylva and can be opened by anyone who uses the same browser profile.
+Wishsylva is a small hobby project and makes no promise that data stored
+in the browser is secure.
 
 ## Technology
 
@@ -172,7 +179,7 @@ Issues and pull requests are welcome. Please:
 
 1. Open an issue first for anything larger than a small fix, so the
    approach can be agreed on.
-2. Keep Wishsylva local-first: no analytics, tracking, external services
+2. Keep Wishsylva browser-only: no analytics, tracking, external services
    or uploads of user data.
 3. Avoid new dependencies unless they are clearly needed; new runtime
    dependencies must have a license compatible with the project license

@@ -44,7 +44,7 @@ export default function PhotoUploader(props: PhotoUploaderProps) {
                     HEIC only in browsers that can open it, such as Safari
                 </span>
                 <span className="text-sm text-mist">
-                    Photos stay on your device
+                    Photos are processed in your browser
                 </span>
             </span>
             <input

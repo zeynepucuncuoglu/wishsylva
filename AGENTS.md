@@ -73,6 +73,16 @@ libheif, libde265, any HEVC decoder or WebAssembly decoder (pending patent
 licensing questions). Unsupported HEIC files must get an actionable error
 message, and saved projects with HEIC-derived assets must keep working.
 
+## Messaging
+
+Wishsylva is a small, independent hobby project. Describe it as a
+creative tool: "A browser-based vision board and wallpaper maker. Make
+your dreams your wallpaper." Do not market it as privacy-first, highly
+secure or completely private, and do not promise that photos or data are
+safe, protected or secure. State verified technical behaviour factually
+and narrowly, and keep the privacy disclosures, security measures and
+documented limitations.
+
 ## Design
 
 Approved Enchanted Forest / retro pixel-art theme. Do not redesign.
