@@ -161,6 +161,14 @@ recognizes the file and asks the user to open Wishsylva in Safari or to
 save the photo as JPEG first. iPhones usually convert photos to JPEG when
 sharing them, or when the camera format is set to "Most Compatible".
 
+## Photos stored in iCloud
+
+On iPhone, photos that are stored only in iCloud are downloaded by iOS
+before the browser receives them. Until that finishes, Wishsylva cannot
+show any progress, so the page may look frozen for a while, especially
+with many photos or a slow connection. Photos already stored on the
+device import straight away.
+
 ## Accessibility
 
 Accessibility work so far covers keyboard focus, labelled controls,

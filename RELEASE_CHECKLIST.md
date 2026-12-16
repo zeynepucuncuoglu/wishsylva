@@ -52,10 +52,14 @@ accounts.
           ZezeBuilds plus the contact email suffice, or must more be
           published? Also: are the pseudonymous README copyright notice
           and ARTWORK-TERMS.md grantor sufficient?
-    - [ ] Legal bases (`legalBases`) for answering emails and for hosting,
-          under KVKK Article 5(2) and GDPR Article 6(1).
-    - [ ] Retention period for support emails (`emailRetention`; GDPR
-          Article 13(2)(a) requires the period or the criteria).
+    - [ ] Legal bases for answering emails and for hosting, under KVKK
+          Article 5(2) and GDPR Article 6(1): drafted in section 5 of the
+          policy as the operator's own assessment (see "Privacy
+          assessment"); confirm.
+    - [ ] Retention of support emails (GDPR Article 13(2)(a) requires the
+          period or the criteria): the policy gives criteria ("only as long
+          as necessary … and to meet applicable legal obligations");
+          confirm that criteria without a fixed period are enough.
     - [ ] International transfers (`transferMechanism`): KVKK Article 9 as
           amended by Law No. 7499 (in force 1 June 2024) requires an
           adequacy decision, an appropriate safeguard (for example a Board
@@ -96,15 +100,18 @@ accounts.
 ### Remaining placeholders
 
 `grep -rn "TO BE PROVIDED" src README.md THIRD_PARTY_NOTICES.md ARTWORK-TERMS.md`
-lists them. As of 2026-12-16:
+lists them. As of 2026-12-17:
 
 | Where                                  | Value needed                                                                                                                                  |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `siteInfo.ts` `operatorIdentification` | Operator identification required by KVKK/GDPR beyond the pseudonym, if any. Pending legal review; a pseudonym does not by itself satisfy them |
-| `siteInfo.ts` `legalBases`             | Legal bases under KVKK Article 5 and GDPR Article 6. Pending legal review                                                                     |
-| `siteInfo.ts` `emailRetention`         | How long support emails are kept. Pending legal review                                                                                        |
 | `siteInfo.ts` `transferMechanism`      | Basis for transfers abroad (KVKK Article 9, GDPR Chapter V). Pending legal review                                                             |
 | `siteInfo.ts` `privacyEffectiveDate`   | Date the privacy policy takes effect (the launch date)                                                                                        |
+
+Resolved on 2026-12-17 (wording awaiting the operator's approval): the
+legal bases and the email retention rule are now written directly in
+section 5 of the simplified privacy policy (`PrivacyPage.tsx`); see
+"Privacy assessment" below.
 
 Filled in: `sourceCodeUrl` (https://github.com/zeynepucuncuoglu/wishsylva),
 `developerName` (ZezeBuilds), `contactEmail`
@@ -133,6 +140,13 @@ before launch and whenever the policy changes.
 | Cloudflare cookies are set only by optional features (Bot Management, Bot Fight Mode, rate limiting, Load Balancing, Waiting Room, Always Online, challenges)           | https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/ (modified 10 November 2026)                                                                                                                                                                                                                                   |
 | Cloudflare Customer DPA applies only when agreed as part of a main agreement                                                                                            | https://www.cloudflare.com/cloudflare-customer-dpa/ (version 6.4, effective 3 April 2026)                                                                                                                                                                                                                                                                       |
 | Google: "servers around the world", adequacy mechanisms, EU-U.S. and Swiss-U.S. DPF and UK Extension                                                                    | https://policies.google.com/privacy/frameworks (effective 23 August 2025); privacy policy https://policies.google.com/privacy (effective 10 December 2026; the transfer and controller sections were only read through a summary)                                                                                                                               |
+| KVKK legitimate interest: two-step test, not a catch-all (Board decision 2019/78)                                                                                       | KVKK Publication No. 113, November 2025, p. 43: https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/MTY5MjNmNmIwZWY3YTE.pdf (read 2026-12-17)                                                                                                                                                                                                                   |
+| KVKK transfers abroad: cloud storage abroad is a transfer; incidental transfers only                                                                                    | KVKK Publications No. 48, Guide on Transfers of Personal Data Abroad, January 2025, pp. 16, 64–66: https://www.kvkk.gov.tr/Icerik/8142/Kisisel-Verilerin-Yurt-Disina-Aktarilmasi-Rehberi (read 2026-12-17)                                                                                                                                                      |
+| KVKK Articles 4(2)(d), 5(2), 9, 10(1), 13 (re-read)                                                                                                                     | https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law (read 2026-12-17)                                                                                                                                                                                                                                                                              |
+| GDPR Articles 5(1)(e), 6(1), 13(1)–(2)(a)                                                                                                                               | https://www.legislation.gov.uk/eur/2016/679/article/5/adopted (and `/6/`, `/13/`); read 2026-12-17 through a summary limited to short quotes                                                                                                                                                                                                                    |
+| Google: Turkish SCCs only under the Cloud Data Processing Addendum, billing address in Turkey, customer notifies within five business days                              | https://cloud.google.com/terms/data-processing-addendum (last modified 15 December 2026; Turkey section read in full 2026-12-17)                                                                                                                                                                                                                                |
+| Cloudflare Customer DPA: no Türkiye/KVKK terms; EEA, Swiss, UK transfers                                                                                                | https://www.cloudflare.com/cloudflare-customer-dpa/ (version 6.4, effective 3 April 2026; full text searched 2026-12-17)                                                                                                                                                                                                                                        |
+| Gmail Trash: deleted messages kept up to 30 days; Google deletion process                                                                                               | https://support.google.com/mail/answer/7401 and https://policies.google.com/technologies/retention (read 2026-12-17)                                                                                                                                                                                                                                            |
 | Safari: script-writable storage (including IndexedDB) deleted after seven days of Safari use without user interaction; not expected for home-screen web apps            | WebKit blog, 24 March 2020: https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/ ; still described by MDN (modified 5 January 2026): https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria                                                                                                      |
 | Persistent storage can exclude an origin from eviction; Safari grants it by heuristics                                                                                  | WebKit blog, 10 August 2023: https://webkit.org/blog/14403/updates-to-storage-policy/                                                                                                                                                                                                                                                                           |
 | Private browsing data is usually deleted when the private session ends                                                                                                  | MDN, same page                                                                                                                                                                                                                                                                                                                                                  |
@@ -141,6 +155,45 @@ Checked in the app (2026-12-16): the app calls `navigator.storage.persist()`
 (`ProjectProvider.tsx`); an exported PNG contains only `IHDR`, `IDAT` and
 `IEND` chunks (no metadata); under the production headers the app makes
 no requests to other sites and sets no cookies.
+
+### Privacy assessment (2026-12-17)
+
+Facts verified in official sources (added to the table above); the
+conclusions are the operator's own assessment, not legal advice.
+
+- Legitimate interest (KVKK Article 5(2)(f)): the Authority describes a
+  two-step test — a legitimate interest of the controller must exist,
+  and the processing must not harm the data subject's fundamental rights
+  and freedoms — and says it is neither a last resort nor a catch-all
+  condition (KVKK Publication No. 113, November 2025, citing Board
+  decision 2019/78). Replying to emails people choose to send, and
+  serving the website, appear to meet it: the purpose is specific, the
+  data (sender details, message, connection data) is needed for it, the
+  sender expects a reply, and retention is limited. Requests about
+  personal data are answered under the legal obligation in KVKK Article
+  13 (Article 5(2)(ç)). GDPR Article 6(1)(c) for such requests assumes
+  the GDPR applies (open question below).
+- Transfers abroad (KVKK Article 9): storage in a cloud abroad run by a
+  service provider counts as a transfer (Authority guide on transfers
+  abroad, January 2025, p. 16). Exceptions under Article 9(6) are only for
+  incidental transfers — one-off or a few, not continuous, outside the
+  ordinary course — and "regular transfers resulting from an ongoing
+  relationship" are not incidental (same guide, pp. 64–66).
+    - No adequacy decision by the Board was found (searched 2026-12-17;
+      not confirmed against an official list).
+    - Cloudflare: the Customer DPA (v6.4, effective 3 April 2026) does not
+      mention Türkiye or KVKK; it covers transfers from the EEA, Switzerland
+      and the UK only. No KVKK standard contract from Cloudflare was found.
+    - Google: Turkish standard contract clauses are offered only under the
+      Cloud Data Processing Addendum (last modified 15 December 2026), which
+      applies to business agreements (Google Cloud, Google Workspace, Cloud
+      Identity), only "if Customer's billing address is in Turkey", and the
+      customer must notify the Authority within five business days. Nothing
+      was found for a free personal Gmail account.
+    - Conclusion: no Article 9 basis is currently in place for either
+      provider. `transferMechanism` stays open for legal review; options
+      are listed in the report to the operator (for example moving the
+      contact mailbox to Google Workspace with the Turkish clauses).
 
 ### GitHub identity (decided 2026-12-16)
 
@@ -349,54 +402,49 @@ Still open:
 - [ ] Website URL in the repository settings once the Pages address is
       known.
 
-## 6. Staging deployment on Cloudflare Pages (needs approval)
+## 6. Staging deployment on Cloudflare Pages
 
-Recommended: Pages Git integration, so Cloudflare builds from the public
-repository (no local build output, no source maps).
+Deployed with Pages Git integration from the `wishsylva` repository
+(Cloudflare builds from GitHub; no local build output, no source maps).
 
-1. [ ] Cloudflare dashboard → Workers & Pages → Create → Pages → Connect
-       to Git; authorise access to the `wishsylva` repository only.
-2. [ ] Build settings: framework preset None, build command
-       `npm run build`, build output directory `dist`, root directory
-       empty, production branch `main`.
-3. [ ] Environment variable `NODE_VERSION` = `24` (the repository also has
-       `.nvmrc`); check the Node version in the first build log.
-4. [ ] The first deployment is served at `https://<project>.pages.dev`.
-       It is public: until the placeholders are filled in and the launch
-       is approved, use it only for verification, or restrict it with
-       Cloudflare Access.
-5. [ ] Do not add a custom domain yet.
+Settings in use (confirmed by the operator, 2026-12-16/17):
 
-Alternative (direct upload, no Git integration): build locally with
-`npm ci && npm run build`, confirm the bundle check, then
-`npx wrangler pages deploy dist --project-name <project>`. This downloads
-the Wrangler CLI at run time; it is not a project dependency. Never upload
-a build made with `--sourcemap`.
+- [x] Project `wishsylva`, production branch `main`, framework preset
+      None, root directory empty.
+- [x] Build command `npm ci && npm run build`, output directory `dist`;
+      environment variables `NODE_VERSION` = `24` and
+      `SKIP_DEPENDENCY_INSTALL` = `1` (so the install uses exactly the
+      lockfile). No other variables or secrets are needed.
+- [x] Web Analytics disabled.
+- [x] Preview deployments disabled (Branch control → Preview branch:
+      None).
+- [x] Automatic production deployments enabled: every push to `main` is
+      built and published to production straight away.
+- [x] Served at `https://wishsylva.pages.dev`, publicly reachable (no
+      Cloudflare Access). No custom domain for v1.0.0.
 
-Checks on the staging URL:
+Checks on the live URL (2026-12-16, desktop Chrome and curl):
 
+- [x] The deployed files are identical to a local build of `60b2dc7`
+      (23 files; re-checked 2026-12-17).
+- [x] `/` and `/editor` (SPA fallback) both return the headers from
+      `public/_headers`; HTTP redirects to HTTPS.
+- [x] `/assets/*` returns `Cache-Control: public, max-age=31536000, immutable`.
+- [x] No top-level `404.html`; direct navigation and reload work on app
+      routes.
+- [x] No cookies set and no requests to other sites during import, edit,
+      save, reload, export and delete; no CSP violations in the console.
 - [ ] **Privacy policy statements that depend on Cloudflare (blocker
-      before the policy's effective date):** no cookie is set on any
-      page, the Pages project has no cookie-setting feature enabled (the
-      policy says the site is set up without them), and the Cloudflare
-      dashboard shows the operator no visitor-level data (the policy says
-      the operator receives personal data only by email).
+      before the policy's effective date):** confirm in the dashboard
+      that no cookie-setting or script-injecting feature is enabled
+      (Zaraz, Rocket Loader, Email Obfuscation, Bot Fight Mode, other
+      bot or rate-limiting features; none was observed in responses), and
+      that the dashboard shows the operator no visitor-level data (the
+      policy says the operator receives personal data only by email).
 - [ ] Optional, not planned for v1.0.0: if Safari and Firefox pass the
       full workflow with `connect-src 'none'`, consider tightening it
       (Chrome passed; Vite's module-preload polyfill would be blocked
       only in browsers without `modulepreload` support).
-- [ ] `curl -I https://<staging>/` and `curl -I https://<staging>/editor`
-      both return the headers from `public/_headers` (Cloudflare's docs do
-      not say whether the SPA fallback response gets them).
-- [ ] `/assets/*` returns `Cache-Control: public, max-age=31536000, immutable`.
-- [ ] No top-level `404.html` (SPA routing depends on it).
-- [ ] Browser console shows no CSP violations while uploading, editing,
-      exporting and sharing.
-- [ ] Cloudflare dashboard: Web Analytics disabled; no Zaraz, Rocket
-      Loader, Email Obfuscation, Bot Fight Mode or other features that
-      inject scripts or set cookies. The site sets no cookies, and the
-      privacy policy states that Cloudflare's cookie-setting features are
-      not enabled.
 
 ## 7. Real-device verification (on staging)
 
@@ -490,3 +538,32 @@ grep -rl "TO BE PROVIDED" dist                            # must print nothing
   of the next session.
 - Projects saved by earlier builds that converted HEIC to JPEG open and
   export in this build (verified in desktop Chrome only).
+- iCloud photos (observed on a real iPhone, 2026-12-16): when the
+  selected photos are stored in iCloud rather than on the device, iOS
+  downloads them before handing them to the browser. During that time
+  Wishsylva has not received the files yet, so it cannot show progress
+  and the page appears frozen. Photos stored on the device (for example
+  screenshots) import normally. Accepted as a known limitation for
+  v1.0.0; mentioned in the README.
+- Import responsiveness: each photo is decoded at full resolution on the
+  main thread while its thumbnail and working copy are made. In desktop
+  Chrome this blocks the page for about 75% of an import (longest pause
+  0.15 s per 12 MP photo, 0.33 s per 48 MP photo; up to 1.6 s with 48 MP
+  photos at 4× CPU slowdown). Accepted for v1.0.0; see "Possible future
+  improvements".
+
+## Possible future improvements (not in v1.0.0)
+
+- Faster photo import with `createImageBitmap` (measured 2026-12-17 in
+  desktop Chrome only; not measured in Safari or on a real iPhone):
+  decoding straight to the thumbnail and working-copy sizes, with a
+  runtime check that the browser honours the resize and EXIF orientation
+  options and a fallback to the current method, cut main-thread blocking
+  by 55–80%. Trade-offs that kept it out of v1.0.0: peak memory 30–45%
+  higher with 48 MP photos, slightly lower thumbnail quality (a direct
+  canvas downscale of the working copy caused heavy moiré; halving in
+  steps fixed most of it), about 150 more lines of image code, and either
+  slower imports (two decodes per photo) or the stepped thumbnail
+  downscale (one decode). Exports were byte-identical in all variants.
+  The patches, tests and raw results are kept in a private archive
+  outside the repository. Measure on a real iPhone before adopting.

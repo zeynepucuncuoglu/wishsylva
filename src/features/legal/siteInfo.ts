@@ -22,13 +22,6 @@ export const SITE_INFO = {
     /** Country whose law the operator is subject to. */
     operatorLocation: 'Türkiye',
     /**
-     * Legal bases for answering emails and for hosting, under KVKK Article 5
-     * and, where it applies, GDPR Article 6. Unresolved pending legal review.
-     */
-    legalBases: `[${PLACEHOLDER}: legal bases, pending legal review]`,
-    /** How long support emails are kept. Unresolved pending legal review. */
-    emailRetention: `[${PLACEHOLDER}: retention period for emails, pending legal review]`,
-    /**
      * Mechanism relied on for transfers abroad (KVKK Article 9 and, where it
      * applies, GDPR Chapter V). Unresolved pending legal review.
      */
