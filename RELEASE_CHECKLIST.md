@@ -105,9 +105,9 @@ lists them. As of 2026-12-16:
 | `siteInfo.ts` `emailRetention`         | How long support emails are kept. Pending legal review                                                                                        |
 | `siteInfo.ts` `transferMechanism`      | Basis for transfers abroad (KVKK Article 9, GDPR Chapter V). Pending legal review                                                             |
 | `siteInfo.ts` `privacyEffectiveDate`   | Date the privacy policy takes effect (the launch date)                                                                                        |
-| `siteInfo.ts` `sourceCodeUrl`          | Public GitHub repository URL (known after GitHub publication)                                                                                 |
 
-Filled in: `developerName` (ZezeBuilds), `contactEmail`
+Filled in: `sourceCodeUrl` (https://github.com/zeynepucuncuoglu/wishsylva),
+`developerName` (ZezeBuilds), `contactEmail`
 (zezebuilds@gmail.com), `operatorLocation` (Türkiye),
 `backgroundArtworkCredit`, the README copyright notice ("ZezeBuilds
 (pseudonym of the individual developer)") and the ARTWORK-TERMS.md
@@ -251,7 +251,8 @@ Flip cover screens; Z Fold6 and Z Fold8 cover screens.
       `user.email` is set in this repository only. The pre-rewrite backup
       lives outside the repository and must never be published.
 - [ ] Every placeholder that can be filled before publication is filled
-      and committed (only `sourceCodeUrl` may remain until phase 5).
+      and committed (`sourceCodeUrl` set in phase 5; the rest await the
+      legal review).
 - [x] Dependency advisories (2026-12-16): `npm audit` reported
       cross-spawn 7.0.6 (GHSA-ghv9-86vm-4v8m critical, GHSA-m6qr-m48x-3xhh
       high, GHSA-w3gc-668g-rf8f high; Windows command/argument injection;
@@ -305,37 +306,48 @@ cd /tmp/wishsylva-audit
       passes.
 - [ ] Remove the clone afterwards: `rm -rf /tmp/wishsylva-audit`.
 
-## 5. GitHub publication (needs approval)
+## 5. GitHub publication
 
 Run from this repository only, never from another project directory or
 the backups.
 
-1. [ ] GitHub → Settings → Emails: "Keep my email addresses private" and
-       "Block command line pushes that expose my email" are enabled.
-2. [ ] Create an **empty** public repository named `wishsylva`: no README,
-       licence or .gitignore, so the first push does not conflict.
-       Website: github.com → New repository. Or GitHub CLI:
-       `gh repo create wishsylva --public --description "A browser-based vision board and wallpaper maker. Make your dreams your wallpaper."`
-       (without `--source`/`--push`, so nothing is pushed yet).
-3. [ ] `git remote add origin https://github.com/<owner>/wishsylva.git`
-       (`<owner>`: the developer's personal GitHub username)
-       and check it with `git remote -v`.
-4. [ ] Last look before pushing: `git status` is clean,
-       `git log --oneline` shows the audited commits,
-       `git log --format='%ae %ce' | sort -u` shows only the noreply
-       address.
-5. [ ] `git push -u origin main` (main only; no `--all`, no `--tags`).
-6. [ ] On GitHub, confirm: the licence is detected as GPL-3.0, README
-       renders, the file list matches the audited clone, the commits show
-       the noreply identity.
-7. [ ] Repository settings: description, website URL once a domain
-       exists. SECURITY.md names email as the private reporting channel; if
-       GitHub's private vulnerability reporting is enabled too, update
-       SECURITY.md to mention it.
-       Leave Actions, Pages and Discussions off unless needed.
-8. [ ] Set `sourceCodeUrl` in `siteInfo.ts` to
-       `https://github.com/<owner>/wishsylva`, run all checks, commit
-       (`chore: link the public source repository`) and push.
+Done on 2026-12-16:
+
+- [x] Empty repository `zeynepucuncuoglu/wishsylva` created on GitHub
+      (no README, licence or .gitignore). It was public at first; the
+      push waited until it was switched to **private**.
+- [x] Before pushing: working tree clean, HEAD `c6118a8`, 11 commits,
+      every author and committer the noreply address.
+- [x] `git remote add origin https://github.com/zeynepucuncuoglu/wishsylva.git`;
+      `git push -u origin main` (main only, no tags, no force).
+- [x] On GitHub: remote `HEAD` and `main` at `c6118a8`; the 11 commits
+      match the local history (same hashes and order), all with the
+      noreply identity; licence detected as GPL-3.0; no tags.
+- [x] Repository settings checked (GitHub API): private; default branch
+      `main`; description "A browser-based vision board and wallpaper
+      maker. Make your dreams your wallpaper."; no website URL; Wiki,
+      Discussions and Pages off; Issues and Projects on; only the owner
+      has access; no deploy keys, webhooks or workflows. Actions is
+      enabled with "allow all actions", but the repository has no
+      workflows. Branch protection and rulesets are not available for a
+      private repository on the free plan.
+- [x] `sourceCodeUrl` in `siteInfo.ts` set to
+      `https://github.com/zeynepucuncuoglu/wishsylva`.
+
+Still open:
+
+- [ ] Operator: confirm in GitHub → Settings → Emails that "Keep my email
+      addresses private" and "Block command line pushes that expose my
+      email" are enabled (the API token cannot read these settings).
+- [ ] **Before launch (needs approval): make the repository public.**
+      The Licenses page links to it as the source code of the website;
+      while it is private, visitors get a 404 there.
+- [ ] After it is public, optionally: protect `main` (no force pushes or
+      deletion) and enable private vulnerability reporting (then mention
+      it in SECURITY.md). Consider disabling Actions and Projects while
+      they are unused.
+- [ ] Website URL in the repository settings once the Pages address is
+      known.
 
 ## 6. Staging deployment on Cloudflare Pages (needs approval)
 

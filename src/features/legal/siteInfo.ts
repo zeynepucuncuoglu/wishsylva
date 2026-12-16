@@ -36,7 +36,7 @@ export const SITE_INFO = {
     /** Date the privacy policy takes effect, e.g. "1 February 2027". */
     privacyEffectiveDate: `[${PLACEHOLDER}: effective date]`,
     /** Public source code repository. */
-    sourceCodeUrl: `[${PLACEHOLDER}: source code URL]`,
+    sourceCodeUrl: 'https://github.com/zeynepucuncuoglu/wishsylva',
     /** Wishsylva's own license (the LICENSE file). */
     projectLicense: 'GNU General Public License, version 3 only (GPL-3.0-only)',
     /** Unmodified copy of LICENSE, served with the app (checked by a test). */
