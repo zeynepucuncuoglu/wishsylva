@@ -70,10 +70,13 @@ bottom of the screen.
   original photo files, smaller working copies and previews, and the
   placement of every photo. The app asks the browser for persistent
   storage, but the browser may still delete the data, for example when
-  the device is low on space or after a period without visits (Safari).
+  the device is low on space or, in Safari, after seven days of Safari use
+  without interaction with the site (not expected for home-screen apps).
   Export wallpapers you want to keep.
 - No cookies, analytics, advertising or tracking, and no third-party
-  requests: the font and all assets are served with the app.
+  requests: the font and all assets are served with the app. The hosting
+  provider (Cloudflare) processes connection data; support emails go to a
+  Gmail mailbox. The privacy policy covers both.
 
 The in-app privacy policy (`/privacy`) describes this for users.
 
@@ -186,7 +189,9 @@ Issues and pull requests are welcome. Please:
 Wishsylva is free, with no advertisements, analytics or accounts. It is
 developed by ZezeBuilds, the public pseudonym of an individual developer
 in Türkiye (not a company).
-Questions, privacy requests and support: zezebuilds@gmail.com.
+Questions, privacy requests and support: zezebuilds@gmail.com. Please
+report security vulnerabilities privately, as described in
+[SECURITY.md](SECURITY.md).
 
 ## License
 

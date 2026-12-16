@@ -9,6 +9,7 @@ import {
     openDatabase,
     requestToPromise,
 } from './database';
+import { ProjectSaver } from './ProjectSaver';
 import { IndexedDbProjectStore, isQuotaError } from './projectRepository';
 
 let db: IDBDatabase;
@@ -256,6 +257,106 @@ describe('IndexedDbProjectStore', () => {
             'kept',
         ]);
         expect(loaded.kind === 'loaded' && loaded.unreadableAssets).toBe(0);
+    });
+
+    it('deletes leftover photo records with the first save after opening', async () => {
+        // A photo removed in an earlier session, kept for undo at the time.
+        await store.saveProject({
+            document: document('p1', ['a']),
+            expectedRevision: 0,
+            putAssets: [testAsset('a'), testAsset('removed')],
+            deleteAssetIds: [],
+        });
+        const loaded = await store.loadProject('p1');
+        if (loaded.kind !== 'loaded') throw new Error('not loaded');
+        expect(loaded.orphanAssetIds).toEqual(['removed']);
+
+        // Opening the project hands the leftovers to the saver, as
+        // ProjectProvider does; its first save deletes them.
+        const saver = new ProjectSaver({
+            store,
+            projectId: 'p1',
+            baseline: {
+                revision: loaded.revision,
+                document: loaded.document,
+                assetIds: [
+                    ...loaded.document.assetIds,
+                    ...loaded.orphanAssetIds,
+                ],
+            },
+            onStatusChange: () => {},
+        });
+        saver.update({ document: loaded.document, assets: loaded.assets });
+        expect(await saver.flush()).toBe(true);
+        saver.dispose();
+
+        expect(await rawCount(ASSETS_STORE)).toBe(1);
+        const reloaded = await store.loadProject('p1');
+        expect(reloaded.kind === 'loaded' && reloaded.orphanAssetIds).toEqual(
+            [],
+        );
+        expect(reloaded.kind === 'loaded' && reloaded.assets.length).toBe(1);
+    });
+
+    it('never treats photo records from a newer app version as leftovers', async () => {
+        await store.saveProject({
+            document: document('p1', ['a']),
+            expectedRevision: 0,
+            putAssets: [testAsset('a')],
+            deleteAssetIds: [],
+        });
+        const tx = db.transaction(ASSETS_STORE, 'readwrite');
+        tx.objectStore(ASSETS_STORE).put({
+            schemaVersion: 999,
+            id: 'future',
+            projectId: 'p1',
+        });
+        await new Promise((resolve) => (tx.oncomplete = resolve));
+
+        const loaded = await store.loadProject('p1');
+        expect(loaded.kind === 'loaded' && loaded.orphanAssetIds).toEqual([]);
+    });
+
+    it('writes nothing when a save fails part-way', async () => {
+        await store.saveProject({
+            document: document('p1', ['a']),
+            expectedRevision: 0,
+            putAssets: [testAsset('a')],
+            deleteAssetIds: [],
+        });
+        // A record the database cannot store makes the write fail after
+        // other records were already queued in the same transaction.
+        const unstorable = {
+            ...testAsset('bad'),
+            file: (() => {}) as unknown as File,
+        };
+        const result = await store.saveProject({
+            document: document('p1', ['b', 'bad']),
+            expectedRevision: 1,
+            putAssets: [testAsset('b'), unstorable],
+            deleteAssetIds: ['a'],
+        });
+
+        expect(result.success).toBe(false);
+        expect(await rawCount(ASSETS_STORE)).toBe(1);
+        const loaded = await store.loadProject('p1');
+        expect(loaded.kind === 'loaded' && loaded.revision).toBe(1);
+        expect(loaded.kind === 'loaded' && loaded.document.assetIds).toEqual([
+            'a',
+        ]);
+    });
+
+    it('leaves no photo record behind when a project is deleted', async () => {
+        await store.saveProject({
+            document: document('p1', ['a']),
+            expectedRevision: 0,
+            // 'kept' is no longer listed (kept for undo): it must go too.
+            putAssets: [testAsset('a'), testAsset('kept')],
+            deleteAssetIds: [],
+        });
+        await store.deleteProject('p1');
+        expect(await rawCount(ASSETS_STORE)).toBe(0);
+        expect(await rawCount(PROJECTS_STORE)).toBe(0);
     });
 
     it('keeps the device id of every project exactly as saved', async () => {

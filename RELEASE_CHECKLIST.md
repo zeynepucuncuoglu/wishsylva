@@ -36,19 +36,59 @@ accounts.
       replace the image.
 - [ ] Operator information: fill in every placeholder listed under
       "Remaining placeholders" below.
-- [ ] Privacy policy (`src/pages/PrivacyPage.tsx`) reviewed for Türkiye
-      (Personal Data Protection Law, KVKK, Law No. 6698) and, because the
-      site is reachable from the EU/UK, for GDPR / UK GDPR information
-      duties. The site collects no personal data; contact by email is the
-      only processing (the operator's mailbox provider handles those
-      emails). The review must decide whether, and how, the operator has
-      to be identified beyond the pseudonym ZezeBuilds
-      (`operatorIdentification`), and whether the pseudonymous copyright
-      notice and artwork grantor are sufficient.
-- [ ] Name and domain: formal trademark search for "Wishsylva" (at least
-      TÜRKPATENT, EUIPO, WIPO Global Brand Database, USPTO) and the domain
-      choice. A preliminary availability search passed. No domain or
-      repository URL has been chosen yet.
+- [ ] Privacy policy legal review (`src/pages/PrivacyPage.tsx`). The
+      policy was revised on 2026-12-16 to cover support emails and Gmail,
+      purposes, legal bases, retention, data subject rights and how to
+      exercise them, complaints to supervisory authorities, and
+      international transfers. Its statements of law and provider
+      practice follow the sources under "Privacy policy sources" below.
+      Wherever a decision is the operator's or a lawyer's, it says
+      `TO BE PROVIDED … pending legal review`. Using the pseudonym does
+      not by itself satisfy KVKK or GDPR. Questions for the reviewer:
+    - [ ] Operator identification (`operatorIdentification`): KVKK Article
+          10(1)(a) requires informing data subjects of "the identity of the
+          data controller"; GDPR Article 13(1)(a) requires "the identity and
+          the contact details of the controller". Does the pseudonym
+          ZezeBuilds plus the contact email suffice, or must more be
+          published? Also: are the pseudonymous README copyright notice
+          and ARTWORK-TERMS.md grantor sufficient?
+    - [ ] Legal bases (`legalBases`) for answering emails and for hosting,
+          under KVKK Article 5(2) and GDPR Article 6(1).
+    - [ ] Retention period for support emails (`emailRetention`; GDPR
+          Article 13(2)(a) requires the period or the criteria).
+    - [ ] International transfers (`transferMechanism`): KVKK Article 9 as
+          amended by Law No. 7499 (in force 1 June 2024) requires an
+          adequacy decision, an appropriate safeguard (for example a Board
+          standard contract, notified to the Authority within five business
+          days of signature) or, for incidental transfers only, an Article
+          9(6) exception. Which applies to Cloudflare (US/EEA) and Google
+          (worldwide), and is any action needed (for example accepting
+          Cloudflare's Customer DPA, which applies only when agreed as part
+          of a main agreement)? The providers' DPF/SCC statements cover data
+          from the EEA, Switzerland and the UK, not transfers from Türkiye.
+    - [ ] Applicability of the GDPR and UK GDPR to a Türkiye-based operator
+          of a free website (Article 3(2): offering services to people in
+          the EU/UK). If they apply, is an EU/UK representative needed
+          (Article 27(1)), or does the Article 27(2)(a) exemption for
+          occasional, low-risk processing apply?
+    - [ ] Roles: Cloudflare's privacy policy says it is a processor of
+          "Customer Logs" and a controller for other data, and that it has
+          no direct relationship with End Users. Google processes the
+          mailbox under its consumer terms. Confirm how to describe both.
+    - [ ] KVKK request procedure: Article 13 allows requests "in writing or
+          by other means to be determined by the Board". The Board's
+          communiqué on application methods was not read (see sources).
+          Confirm that email requests are acceptable and whether the policy
+          must list other methods.
+    - [ ] Whether registration with the Data Controllers' Registry (VERBIS)
+          or any other KVKK formality applies (not researched).
+    - [ ] Whether the policy must also be offered in Turkish.
+- [ ] Trademark: formal clearance search for "Wishsylva" (at least
+      TÜRKPATENT, EUIPO, WIPO Global Brand Database, USPTO). A preliminary
+      availability search passed.
+- [x] Domain (decided 2026-12-16): no custom domain for v1.0.0. The site
+      launches on Cloudflare Pages' default `<project>.pages.dev`
+      address.
 - [ ] Accessibility sign-off: accept for launch that the editor canvas is
       pointer/touch only and its content is not exposed to screen readers
       (documented in README.md). Do not claim full WCAG compliance.
@@ -61,6 +101,9 @@ lists them. As of 2026-12-16:
 | Where                                  | Value needed                                                                                                                                  |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `siteInfo.ts` `operatorIdentification` | Operator identification required by KVKK/GDPR beyond the pseudonym, if any. Pending legal review; a pseudonym does not by itself satisfy them |
+| `siteInfo.ts` `legalBases`             | Legal bases under KVKK Article 5 and GDPR Article 6. Pending legal review                                                                     |
+| `siteInfo.ts` `emailRetention`         | How long support emails are kept. Pending legal review                                                                                        |
+| `siteInfo.ts` `transferMechanism`      | Basis for transfers abroad (KVKK Article 9, GDPR Chapter V). Pending legal review                                                             |
 | `siteInfo.ts` `privacyEffectiveDate`   | Date the privacy policy takes effect (the launch date)                                                                                        |
 | `siteInfo.ts` `sourceCodeUrl`          | Public GitHub repository URL (known after GitHub publication)                                                                                 |
 
@@ -70,6 +113,34 @@ Filled in: `developerName` (ZezeBuilds), `contactEmail`
 (pseudonym of the individual developer)") and the ARTWORK-TERMS.md
 grantor (ZezeBuilds). Whether a pseudonymous copyright notice and grantor
 are sufficient is part of the legal review below.
+
+### Privacy policy sources (read 2026-12-16)
+
+Primary sources for the statements in the privacy policy. Re-check them
+before launch and whenever the policy changes.
+
+| Statement                                                                                                                                                               | Source                                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| KVKK Articles 5, 9 (amended by Law No. 7499, 2 March 2024), 10, 11, 13, 14                                                                                              | Personal Data Protection Authority, English text: https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law (read in full; the page marks Article 9 "Amended: 2/3/2024- Art. 7499/34"). Official Turkish text: https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf (downloaded, not read)                                                               |
+| KVKK request: 30 days, free of charge unless extra cost (Board tariff)                                                                                                  | KVKK Article 13(2), same source                                                                                                                                                                                                                                                                                                                                 |
+| KVKK complaint: 30 days after the answer, in any case 60 days after the request                                                                                         | KVKK Article 14(1)–(2), same source                                                                                                                                                                                                                                                                                                                             |
+| GDPR Articles 3(2), 6(1), 12(3), 13, 27, 77(1)                                                                                                                          | Regulation (EU) 2016/679 as adopted, on legislation.gov.uk: https://www.legislation.gov.uk/eur/2016/679/article/3/adopted (and `/6/`, `/12/`, `/13/`, `/27/`, `/77/`). EUR-Lex refused automated access (HTTP 202, empty), so it was not read                                                                                                                   |
+| GDPR rights, Articles 15–22                                                                                                                                             | Article 13(2)(b) and (f) of the same text (read); also the basis for "no automated decision-making" (13(2)(f)) and "not required to provide data" (13(2)(e))                                                                                                                                                                                                    |
+| EU complaint venues and authority list                                                                                                                                  | GDPR Article 77(1) (above); EDPB members: https://www.edpb.europa.eu/about-edpb/about-edpb/members_en                                                                                                                                                                                                                                                           |
+| UK: complaint to the controller, then to the Information Commission                                                                                                     | Data Protection Act 2018 ss. 164A and 165, as amended by the Data (Use and Access) Act 2025 (UK GDPR Article 77 omitted 19.6.2026; "Commission" from 30.9.2026): https://www.legislation.gov.uk/ukpga/2025/18/section/103 and https://www.legislation.gov.uk/ukpga/2018/12/section/165. The ICO website refused automated access (HTTP 403), so no URL is given |
+| UK GDPR territorial scope                                                                                                                                               | https://www.legislation.gov.uk/eur/2016/679/article/3                                                                                                                                                                                                                                                                                                           |
+| Cloudflare: data processed, roles, "primarily store … in the United States and the European Economic Area", EU-U.S. DPF, Swiss-U.S. DPF, UK Extension, SCCs as fallback | https://www.cloudflare.com/privacypolicy/ (effective 4 November 2025; it announces an updated version effective 15 January 2027: re-read before launch)                                                                                                                                                                                                         |
+| Cloudflare cookies are set only by optional features (Bot Management, Bot Fight Mode, rate limiting, Load Balancing, Waiting Room, Always Online, challenges)           | https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/ (modified 10 November 2026)                                                                                                                                                                                                                                   |
+| Cloudflare Customer DPA applies only when agreed as part of a main agreement                                                                                            | https://www.cloudflare.com/cloudflare-customer-dpa/ (version 6.4, effective 3 April 2026)                                                                                                                                                                                                                                                                       |
+| Google: "servers around the world", adequacy mechanisms, EU-U.S. and Swiss-U.S. DPF and UK Extension                                                                    | https://policies.google.com/privacy/frameworks (effective 23 August 2025); privacy policy https://policies.google.com/privacy (effective 10 December 2026; the transfer and controller sections were only read through a summary)                                                                                                                               |
+| Safari: script-writable storage (including IndexedDB) deleted after seven days of Safari use without user interaction; not expected for home-screen web apps            | WebKit blog, 24 March 2020: https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/ ; still described by MDN (modified 5 January 2026): https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria                                                                                                      |
+| Persistent storage can exclude an origin from eviction; Safari grants it by heuristics                                                                                  | WebKit blog, 10 August 2023: https://webkit.org/blog/14403/updates-to-storage-policy/                                                                                                                                                                                                                                                                           |
+| Private browsing data is usually deleted when the private session ends                                                                                                  | MDN, same page                                                                                                                                                                                                                                                                                                                                                  |
+
+Checked in the app (2026-12-16): the app calls `navigator.storage.persist()`
+(`ProjectProvider.tsx`); an exported PNG contains only `IHDR`, `IDAT` and
+`IEND` chunks (no metadata); under the production headers the app makes
+no requests to other sites and sets no cookies.
 
 ### GitHub identity (decided 2026-12-16)
 
@@ -85,6 +156,66 @@ are sufficient is part of the legal review below.
       is not added to branding, documentation or application content.
 - [ ] Legally required operator identification (`operatorIdentification`)
       stays unresolved pending the legal review in this phase.
+
+### Photo privacy and security audit (2026-12-16)
+
+Method: production build served locally with the exact `public/_headers`
+rules, Chrome driven by Playwright, network monitored through the
+DevTools protocol plus wrappers around `fetch`, XHR, `sendBeacon` and
+`WebSocket`, and IndexedDB inspected after every step. Synthetic files:
+a JPEG with marker strings in its file name, EXIF ImageDescription (with
+fake GPS text) and a JPEG comment; a 3000 × 2000 PNG; a corrupt JPEG; an
+empty file; a 7500 × 7500 (56 MP) PNG; an SVG with a script, an external
+image and a `foreignObject`; a plain SVG with a script and an external
+image. A local trap server recorded any request the SVGs might make.
+
+Results:
+
+- Network: during upload, editing, duplicate, delete, export, download,
+  share, photo removal, reload, a reload during an import, a new project
+  and project deletion, every request was a same-origin `GET` for the
+  app's own files (8 URLs). No request had a body, no URL contained a
+  marker, nothing reached another host, the trap server was never hit,
+  and no cookies were set. The same run passed with `connect-src 'none'`.
+- Rejections: corrupt ("couldn't be opened"), empty, 56 MP ("larger than
+  50 megapixels", checked from the header before drawing) and the SVG
+  with `foreignObject` ("a preview couldn't be created"). A plain SVG is
+  accepted; its script did not run and its external image was not
+  fetched (SVGs are only ever loaded as images).
+- Export: the PNG contains only `IHDR`, `IDAT` and `IEND` chunks and no
+  marker. The shared file is named `wishsylva-<device>-<w>x<h>.png`.
+- Storage: originals are stored unchanged, EXIF included (disclosed in
+  the privacy policy); thumbnails and downscaled working copies are
+  re-encoded by canvas and carry no metadata. Each photo record belongs
+  to exactly one project (`projectId` index; random UUID keys). Placements
+  reference photos; duplicating or deleting a placement never touches
+  the photo record.
+- Deletion: removing a photo keeps its record while undo can bring it
+  back; it is deleted by the first save after the project is next opened
+  (checked across a reload). Deleting a project deletes all of its photo
+  records in the same transaction. Records written by a newer app
+  version are never deleted. Saves are single transactions, so a failed
+  or interrupted save writes nothing; after a reload during an import no
+  dangling, missing or unlisted records were found.
+- No automatic expiry: Wishsylva never deletes projects or photos on a
+  timer. Only the browser can evict them (storage pressure, Safari's
+  seven-day rule, private windows).
+- XSS: no `innerHTML`, `dangerouslySetInnerHTML`, `eval` or similar in
+  the source; file names, project names and URL parameters are rendered
+  as text by React; the `device` URL parameter is only compared with the
+  project's device. The CSP blocks inline and third-party scripts.
+- Regression tests added in `projectRepository.test.ts`: leftover photo
+  records are deleted by the first save after opening; newer-version
+  records are never leftovers; a save that fails part-way writes nothing;
+  deleting a project leaves no photo record.
+
+Not covered: Safari, Firefox and real devices; HEIC; memory exhaustion
+beyond the size limits (see "Known release risks").
+
+Decision (2026-12-16): the limitations above are accepted for v1.0.0,
+and the photo lifecycle, IndexedDB persistence and CSP (including
+`connect-src 'self'`) stay as they are. The Cloudflare-specific checks
+moved to phase 6 and real-device testing to phase 7.
 
 ## 2. Device registry
 
@@ -121,6 +252,14 @@ Flip cover screens; Z Fold6 and Z Fold8 cover screens.
       lives outside the repository and must never be published.
 - [ ] Every placeholder that can be filled before publication is filled
       and committed (only `sourceCodeUrl` may remain until phase 5).
+- [x] Dependency advisories (2026-12-16): `npm audit` reported
+      cross-spawn 7.0.6 (GHSA-ghv9-86vm-4v8m critical, GHSA-m6qr-m48x-3xhh
+      high, GHSA-w3gc-668g-rf8f high; Windows command/argument injection;
+      fixed in 7.1.1) and minimatch 11.0.9 (GHSA-3924-r96c-gp9w low;
+      fixed in 11.0.10). Both were development-only (via eslint and
+      typescript-eslint), never in the bundle. Updated within the existing
+      ranges to cross-spawn 7.1.2 and minimatch 11.0.13 (lockfile only,
+      no new packages); `npm audit` now reports 0.
 - [ ] Clean install and every check passes (section "Commands" below).
 - [ ] Bundle check passes (section "Commands" below).
 
@@ -155,7 +294,8 @@ cd /tmp/wishsylva-audit
       `*.tar*`, `*.zip`, design kits, screenshots or backups.
 - [ ] Large files: `git rev-list --objects --all | git cat-file --batch-check='%(objectsize) %(rest)' | sort -n | tail`
       shows only expected assets (the forest background, fonts, lockfile).
-- [ ] Legal files present: `LICENSE`, `ARTWORK-TERMS.md`,
+- [ ] Legal and policy files present: `LICENSE`, `ARTWORK-TERMS.md`,
+      `SECURITY.md`,
       `THIRD_PARTY_NOTICES.md`, `public/legal/*` (the notices test
       checks them against the lockfile and the served GPL and artwork
       terms copies against `LICENSE` and `ARTWORK-TERMS.md`).
@@ -189,7 +329,9 @@ the backups.
        renders, the file list matches the audited clone, the commits show
        the noreply identity.
 7. [ ] Repository settings: description, website URL once a domain
-       exists; consider enabling private vulnerability reporting.
+       exists. SECURITY.md names email as the private reporting channel; if
+       GitHub's private vulnerability reporting is enabled too, update
+       SECURITY.md to mention it.
        Leave Actions, Pages and Discussions off unless needed.
 8. [ ] Set `sourceCodeUrl` in `siteInfo.ts` to
        `https://github.com/<owner>/wishsylva`, run all checks, commit
@@ -221,6 +363,16 @@ a build made with `--sourcemap`.
 
 Checks on the staging URL:
 
+- [ ] **Privacy policy statements that depend on Cloudflare (blocker
+      before the policy's effective date):** no cookie is set on any
+      page, the Pages project has no cookie-setting feature enabled (the
+      policy says the site is set up without them), and the Cloudflare
+      dashboard shows the operator no visitor-level data (the policy says
+      the operator receives personal data only by email).
+- [ ] Optional, not planned for v1.0.0: if Safari and Firefox pass the
+      full workflow with `connect-src 'none'`, consider tightening it
+      (Chrome passed; Vite's module-preload polyfill would be blocked
+      only in browsers without `modulepreload` support).
 - [ ] `curl -I https://<staging>/` and `curl -I https://<staging>/editor`
       both return the headers from `public/_headers` (Cloudflare's docs do
       not say whether the SPA fallback response gets them).
@@ -229,8 +381,10 @@ Checks on the staging URL:
 - [ ] Browser console shows no CSP violations while uploading, editing,
       exporting and sharing.
 - [ ] Cloudflare dashboard: Web Analytics disabled; no Zaraz, Rocket
-      Loader, Email Obfuscation or other features that inject scripts or
-      set cookies. The site sets no cookies.
+      Loader, Email Obfuscation, Bot Fight Mode or other features that
+      inject scripts or set cookies. The site sets no cookies, and the
+      privacy policy states that Cloudflare's cookie-setting features are
+      not enabled.
 
 ## 7. Real-device verification (on staging)
 
@@ -249,14 +403,14 @@ Checks on the staging URL:
 
 ## 8. Production launch (needs approval)
 
-- [ ] Custom domain (once chosen): Pages project → Custom domains → add
-      it; HTTPS only (Always Use HTTPS); decide on HSTS. No Cache Rules
-      for HTML.
+- [ ] v1.0.0 launches on the default `https://<project>.pages.dev`
+      address (no custom domain). Choose the Pages project name with care:
+      it becomes the public address.
 - [ ] Repeat the phase 6 header, cache, CSP and cookie checks on the
-      production domain.
-- [ ] Optional: `og:url`, `og:image` and a canonical link in
-      `index.html` once the domain is known (no social preview image
-      exists yet).
+      production address.
+- [ ] Later, if a custom domain is added: Pages project → Custom domains;
+      HTTPS only; decide on HSTS; no Cache Rules for HTML; update
+      `og:url`/canonical and re-check the privacy policy.
 - [ ] Smoke test on production: upload, edit, export, share, reload,
       saved projects.
 - [ ] Tag the release commit: `git tag -a v1.0.0 -m "Wishsylva 1.0.0"`,
@@ -314,7 +468,8 @@ grep -rl "TO BE PROVIDED" dist                            # must print nothing
 - Operating systems may crop, scale or reposition wallpapers; the README
   tells users to keep important photos away from the edges.
 - Data durability: projects exist only in this browser. Safari may delete
-  them after 7 days without a visit (not for home-screen apps), any
+  them after seven days of Safari use without interaction with the site
+  (not expected for home-screen apps), any
   browser may evict them under storage pressure when persistent storage
   is denied (the UI shows a hint), and clearing site data deletes them.
   There is no project backup or file export.

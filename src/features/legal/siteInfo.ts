@@ -21,6 +21,18 @@ export const SITE_INFO = {
     contactEmail: 'zezebuilds@gmail.com',
     /** Country whose law the operator is subject to. */
     operatorLocation: 'Türkiye',
+    /**
+     * Legal bases for answering emails and for hosting, under KVKK Article 5
+     * and, where it applies, GDPR Article 6. Unresolved pending legal review.
+     */
+    legalBases: `[${PLACEHOLDER}: legal bases, pending legal review]`,
+    /** How long support emails are kept. Unresolved pending legal review. */
+    emailRetention: `[${PLACEHOLDER}: retention period for emails, pending legal review]`,
+    /**
+     * Mechanism relied on for transfers abroad (KVKK Article 9 and, where it
+     * applies, GDPR Chapter V). Unresolved pending legal review.
+     */
+    transferMechanism: `[${PLACEHOLDER}: transfer mechanism, pending legal review]`,
     /** Date the privacy policy takes effect, e.g. "1 February 2027". */
     privacyEffectiveDate: `[${PLACEHOLDER}: effective date]`,
     /** Public source code repository. */
@@ -44,6 +56,20 @@ export const SITE_INFO = {
 export const HOSTING = {
     provider: 'Cloudflare, Inc. (Cloudflare Pages)',
     privacyPolicyUrl: 'https://www.cloudflare.com/privacypolicy/',
+} as const;
+
+/** Provider of the contact mailbox named in the privacy policy. */
+export const EMAIL_PROVIDER = {
+    provider: 'Google (Gmail)',
+    privacyPolicyUrl: 'https://policies.google.com/privacy',
+    transferFrameworksUrl: 'https://policies.google.com/privacy/frameworks',
+} as const;
+
+/** Supervisory authorities named in the privacy policy (see RELEASE_CHECKLIST.md for sources). */
+export const AUTHORITIES = {
+    kvkkBoardUrl: 'https://www.kvkk.gov.tr/',
+    edpbMembersUrl:
+        'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en',
 } as const;
 
 export function isPlaceholder(value: string): boolean {
