@@ -48,7 +48,7 @@ export default function LicensesPage() {
                     <span className="sr-only"> for Wishsylva</span>
                 </a>
             </p>
-            <p>
+            <p className="wrap-anywhere">
                 Source code:{' '}
                 {isPlaceholder(source) ? (
                     source
