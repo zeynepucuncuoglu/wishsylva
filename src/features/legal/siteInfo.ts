@@ -23,11 +23,6 @@ export const SITE_INFO = {
     contactEmail: 'zezebuilds@gmail.com',
     /** Country whose law the operator is subject to. */
     operatorLocation: 'Türkiye',
-    /**
-     * Mechanism relied on for transfers abroad (KVKK Article 9 and, where it
-     * applies, GDPR Chapter V). Unresolved pending legal review.
-     */
-    transferMechanism: `[${PLACEHOLDER}: transfer mechanism, pending legal review]`,
     /** Date the privacy policy takes effect (its publication date). */
     privacyEffectiveDate: '18 December 2026',
     /** Public source code repository. */

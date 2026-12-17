@@ -36,9 +36,10 @@ accounts.
       regarding ownership of outputs. This is not a clearance of
       third-party intellectual property rights, which remains
       unassessed (the terms make no representation about them).
-- [ ] Operator information: fill in every placeholder listed under
-      "Remaining placeholders" below. Done except the KVKK Article 9
-      transfer basis (`transferMechanism`).
+- [x] Operator information: fill in every placeholder listed under
+      "Remaining placeholders" below. No placeholders remain. The KVKK
+      Article 9 transfer basis placeholder was removed from the policy on
+      2026-12-18 at the operator's request; the question stays open below.
 - [ ] Privacy policy legal review (`src/pages/PrivacyPage.tsx`). The
       policy was revised on 2026-12-16 to cover support emails and Gmail,
       purposes, legal bases, retention, data subject rights and how to
@@ -68,7 +69,8 @@ accounts.
           period or the criteria): the policy gives criteria ("only as long
           as necessary … and to meet applicable legal obligations");
           confirm that criteria without a fixed period are enough.
-    - [ ] International transfers (`transferMechanism`): KVKK Article 9 as
+    - [ ] International transfers (the policy states no transfer basis
+          since 2026-12-18; still unresolved): KVKK Article 9 as
           amended by Law No. 7499 (in force 1 June 2024) requires an
           adequacy decision, an appropriate safeguard (for example a Board
           standard contract, notified to the Authority within five business
@@ -111,9 +113,10 @@ accounts.
 `grep -rn "TO BE PROVIDED" src README.md THIRD_PARTY_NOTICES.md ARTWORK-TERMS.md`
 lists them. As of 2026-12-17:
 
-| Where                             | Value needed                                                                      |
-| --------------------------------- | --------------------------------------------------------------------------------- |
-| `siteInfo.ts` `transferMechanism` | Basis for transfers abroad (KVKK Article 9, GDPR Chapter V). Pending legal review |
+None as of 2026-12-18. The `transferMechanism` placeholder was removed
+from the policy and `siteInfo.ts` at the operator's request; the KVKK
+Article 9 transfer basis is not resolved and stays an open legal-review
+item (see "Privacy policy legal review" above).
 
 Resolved on 2026-12-17 (wording awaiting the operator's approval): the
 legal bases and the email retention rule are now written directly in
@@ -203,7 +206,8 @@ conclusions are the operator's own assessment, not legal advice.
       customer must notify the Authority within five business days. Nothing
       was found for a free personal Gmail account.
     - Conclusion: no Article 9 basis is currently in place for either
-      provider. `transferMechanism` stays open for legal review; options
+      provider. The transfer basis stays open for legal review (the
+      placeholder was removed from the policy on 2026-12-18); options
       are listed in the report to the operator (for example moving the
       contact mailbox to Google Workspace with the Turkish clauses).
 
@@ -317,9 +321,9 @@ Flip cover screens; Z Fold6 and Z Fold8 cover screens.
       the GitHub noreply address (rewritten before any push, 2026-12-16).
       `user.email` is set in this repository only. The pre-rewrite backup
       lives outside the repository and must never be published.
-- [ ] Every placeholder that can be filled before publication is filled
-      and committed. Done except `transferMechanism` (KVKK Article 9),
-      which stays open pending legal review.
+- [x] Every placeholder that can be filled before publication is filled
+      and committed. The `transferMechanism` placeholder was removed on
+      2026-12-18 instead; KVKK Article 9 stays open pending legal review.
 - [x] Dependency advisories (2026-12-16): `npm audit` reported
       cross-spawn 7.0.6 (GHSA-ghv9-86vm-4v8m critical, GHSA-m6qr-m48x-3xhh
       high, GHSA-w3gc-668g-rf8f high; Windows command/argument injection;

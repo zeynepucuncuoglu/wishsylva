@@ -116,8 +116,7 @@ export default function PrivacyPage() {
                 <ExternalLink href={EMAIL_PROVIDER.transferFrameworksUrl}>
                     Google&apos;s transfer frameworks
                 </ExternalLink>{' '}
-                and Cloudflare&apos;s privacy policy). Basis for transfers under
-                KVKK Article 9: {SITE_INFO.transferMechanism}.
+                and Cloudflare&apos;s privacy policy).
             </p>
             <p>
                 <strong>Legal bases</strong> (KVKK Article 5 and, where it
