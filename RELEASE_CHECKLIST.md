@@ -24,17 +24,18 @@ accounts.
       `/legal/GPL-3.0.txt`, linked from the Licenses page (checked by a
       test). README copyright notice: "Copyright © 2026 ZezeBuilds
       (pseudonym of the individual developer)".
-- [ ] Forest background (`src/assets/backgrounds/forest-night.webp`):
+- [x] Forest background (`src/assets/backgrounds/forest-night.webp`):
       documented as AI-generated using ChatGPT, with no claim of exclusive
       copyright and no guarantee that it is free of third-party rights.
-      Separate redistribution terms, kept apart from the GPL, are drafted
-      in `ARTWORK-TERMS.md` (grantor: ZezeBuilds), referenced from
+      Separate redistribution terms, kept apart from the GPL, are in
+      `ARTWORK-TERMS.md` (grantor: ZezeBuilds), referenced from
       README.md and THIRD_PARTY_NOTICES.md, and served unmodified at
       `/legal/ARTWORK-TERMS.txt`, linked from the Licenses page (checked
-      by a test). Still needed: approve its wording, and confirm that the
-      terms of the ChatGPT account used to generate the image allow
-      publishing it in a public repository and on the website; if not,
-      replace the image.
+      by a test). 2026-12-17: the operator approved the wording of
+      ARTWORK-TERMS.md and checked OpenAI's official Terms of Use
+      regarding ownership of outputs. This is not a clearance of
+      third-party intellectual property rights, which remains
+      unassessed (the terms make no representation about them).
 - [ ] Operator information: fill in every placeholder listed under
       "Remaining placeholders" below. Done except the KVKK Article 9
       transfer basis (`transferMechanism`).
@@ -100,9 +101,10 @@ accounts.
 - [x] Domain (decided 2026-12-16): no custom domain for v1.0.0. The site
       launches on Cloudflare Pages' default `<project>.pages.dev`
       address.
-- [ ] Accessibility sign-off: accept for launch that the editor canvas is
-      pointer/touch only and its content is not exposed to screen readers
-      (documented in README.md). Do not claim full WCAG compliance.
+- [x] Accessibility sign-off (2026-12-17): the operator accepted for
+      v1.0.0 that the editor canvas is pointer/touch only and its content
+      is not exposed to screen readers (documented in README.md). Do not
+      claim full WCAG compliance.
 
 ### Remaining placeholders
 
@@ -446,13 +448,24 @@ Checks on the live URL (2026-12-16, desktop Chrome and curl):
       routes.
 - [x] No cookies set and no requests to other sites during import, edit,
       save, reload, export and delete; no CSP violations in the console.
-- [ ] **Privacy policy statements that depend on Cloudflare (blocker
-      before the policy's effective date):** confirm in the dashboard
-      that no cookie-setting or script-injecting feature is enabled
-      (Zaraz, Rocket Loader, Email Obfuscation, Bot Fight Mode, other
-      bot or rate-limiting features; none was observed in responses), and
-      that the dashboard shows the operator no visitor-level data (the
-      policy says the operator receives personal data only by email).
+- [x] **Cookies and script injection (dashboard review by the operator,
+      2026-12-18):** Web Analytics disabled; no custom domains attached
+      (production is `wishsylva.pages.dev`, so no zone-level features
+      such as Rocket Loader, Email Obfuscation, Zaraz or Bot Fight Mode
+      are configured for it); production branch `main`; automatic
+      deployments enabled; deployed commit `60b2dc7`; no bindings or
+      deploy hooks.
+    - Pages Functions: not confirmed in the dashboard. The repository
+      contains no `functions/` directory, `_worker.js`, `_routes.json` or
+      Wrangler configuration (checked 2026-12-18).
+    - Access policy toggle: not reported in the dashboard review; the
+      production address is publicly reachable without an Access login.
+    - Live responses (2026-12-17): no `Set-Cookie` header on `/` and no
+      Cloudflare analytics, Rocket Loader, email-decode, Zaraz or
+      challenge scripts in the page.
+    - Visitor-level data shown to the operator in the dashboard: not
+      reviewed. The simplified policy no longer states what the operator
+      can see there.
 - [ ] Optional, not planned for v1.0.0: if Safari and Firefox pass the
       full workflow with `connect-src 'none'`, consider tightening it
       (Chrome passed; Vite's module-preload polyfill would be blocked
