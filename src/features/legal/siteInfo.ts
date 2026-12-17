@@ -29,7 +29,7 @@ export const SITE_INFO = {
      */
     transferMechanism: `[${PLACEHOLDER}: transfer mechanism, pending legal review]`,
     /** Date the privacy policy takes effect (its publication date). */
-    privacyEffectiveDate: '17 December 2026',
+    privacyEffectiveDate: '18 December 2026',
     /** Public source code repository. */
     sourceCodeUrl: 'https://github.com/zeynepucuncuoglu/wishsylva',
     /** Wishsylva's own license (the LICENSE file). */

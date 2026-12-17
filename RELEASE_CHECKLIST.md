@@ -122,7 +122,7 @@ section 5 of the simplified privacy policy (`PrivacyPage.tsx`); see
 
 Filled in on 2026-12-17: `operatorIdentification` (the developer's
 legal name, approved by the developer, publishing as ZezeBuilds) and
-`privacyEffectiveDate` (17 December 2026, the planned publication date;
+`privacyEffectiveDate` (18 December 2026, the planned publication date;
 change it if the policy is published on a later day).
 
 Filled in: `sourceCodeUrl` (https://github.com/zeynepucuncuoglu/wishsylva),
