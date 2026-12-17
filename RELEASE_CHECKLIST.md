@@ -8,8 +8,9 @@ order. Unchecked items in a phase block the phases after it.
 Confirmed on 2026-12-16: product name Wishsylva; developer name
 ZezeBuilds, the public pseudonym of the individual developer (not a
 registered company or separate legal entity: never present it as one;
-the developer's legal name is not to appear in the repository or the
-app); public privacy and support contact
+the developer's legal name appears only as the operator identification
+in the privacy policy, approved 2026-12-17); public privacy and support
+contact
 zezebuilds@gmail.com; operator country Türkiye; version 1.0.0; source
 code licence GPL-3.0-only; proposed GitHub repository `wishsylva`;
 hosting on Cloudflare Pages; free, with no advertisements, analytics or
@@ -35,7 +36,8 @@ accounts.
       publishing it in a public repository and on the website; if not,
       replace the image.
 - [ ] Operator information: fill in every placeholder listed under
-      "Remaining placeholders" below.
+      "Remaining placeholders" below. Done except the KVKK Article 9
+      transfer basis (`transferMechanism`).
 - [ ] Privacy policy legal review (`src/pages/PrivacyPage.tsx`). The
       policy was revised on 2026-12-16 to cover support emails and Gmail,
       purposes, legal bases, retention, data subject rights and how to
@@ -45,7 +47,12 @@ accounts.
       Wherever a decision is the operator's or a lawyer's, it says
       `TO BE PROVIDED … pending legal review`. Using the pseudonym does
       not by itself satisfy KVKK or GDPR. Questions for the reviewer:
-    - [ ] Operator identification (`operatorIdentification`): KVKK Article
+    - [x] Resolved 2026-12-17 by the operator's decision: the privacy
+          policy names the developer's legal name as operator, publishing
+          as ZezeBuilds. Whether the pseudonymous README copyright notice
+          and ARTWORK-TERMS.md grantor are sufficient remains open.
+          Original question — operator identification
+          (`operatorIdentification`): KVKK Article
           10(1)(a) requires informing data subjects of "the identity of the
           data controller"; GDPR Article 13(1)(a) requires "the identity and
           the contact details of the controller". Does the pseudonym
@@ -102,16 +109,19 @@ accounts.
 `grep -rn "TO BE PROVIDED" src README.md THIRD_PARTY_NOTICES.md ARTWORK-TERMS.md`
 lists them. As of 2026-12-17:
 
-| Where                                  | Value needed                                                                                                                                  |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `siteInfo.ts` `operatorIdentification` | Operator identification required by KVKK/GDPR beyond the pseudonym, if any. Pending legal review; a pseudonym does not by itself satisfy them |
-| `siteInfo.ts` `transferMechanism`      | Basis for transfers abroad (KVKK Article 9, GDPR Chapter V). Pending legal review                                                             |
-| `siteInfo.ts` `privacyEffectiveDate`   | Date the privacy policy takes effect (the launch date)                                                                                        |
+| Where                             | Value needed                                                                      |
+| --------------------------------- | --------------------------------------------------------------------------------- |
+| `siteInfo.ts` `transferMechanism` | Basis for transfers abroad (KVKK Article 9, GDPR Chapter V). Pending legal review |
 
 Resolved on 2026-12-17 (wording awaiting the operator's approval): the
 legal bases and the email retention rule are now written directly in
 section 5 of the simplified privacy policy (`PrivacyPage.tsx`); see
 "Privacy assessment" below.
+
+Filled in on 2026-12-17: `operatorIdentification` (the developer's
+legal name, approved by the developer, publishing as ZezeBuilds) and
+`privacyEffectiveDate` (17 December 2026, the planned publication date;
+change it if the policy is published on a later day).
 
 Filled in: `sourceCodeUrl` (https://github.com/zeynepucuncuoglu/wishsylva),
 `developerName` (ZezeBuilds), `contactEmail`
@@ -207,8 +217,10 @@ conclusions are the operator's own assessment, not legal advice.
 - [x] ZezeBuilds remains the public-facing developer name and
       zezebuilds@gmail.com the public contact. The developer's legal name
       is not added to branding, documentation or application content.
-- [ ] Legally required operator identification (`operatorIdentification`)
-      stays unresolved pending the legal review in this phase.
+- [x] Operator identification (2026-12-17): the developer approved
+      naming their legal name in the privacy policy only, as the
+      operator publishing as ZezeBuilds. Branding, documentation and the
+      rest of the app keep ZezeBuilds.
 
 ### Photo privacy and security audit (2026-12-16)
 
@@ -304,8 +316,8 @@ Flip cover screens; Z Fold6 and Z Fold8 cover screens.
       `user.email` is set in this repository only. The pre-rewrite backup
       lives outside the repository and must never be published.
 - [ ] Every placeholder that can be filled before publication is filled
-      and committed (`sourceCodeUrl` set in phase 5; the rest await the
-      legal review).
+      and committed. Done except `transferMechanism` (KVKK Article 9),
+      which stays open pending legal review.
 - [x] Dependency advisories (2026-12-16): `npm audit` reported
       cross-spawn 7.0.6 (GHSA-ghv9-86vm-4v8m critical, GHSA-m6qr-m48x-3xhh
       high, GHSA-w3gc-668g-rf8f high; Windows command/argument injection;
@@ -392,9 +404,9 @@ Still open:
 - [ ] Operator: confirm in GitHub → Settings → Emails that "Keep my email
       addresses private" and "Block command line pushes that expose my
       email" are enabled (the API token cannot read these settings).
-- [ ] **Before launch (needs approval): make the repository public.**
-      The Licenses page links to it as the source code of the website;
-      while it is private, visitors get a 404 there.
+- [x] Repository made public by the operator (verified 2026-12-17:
+      GitHub reports it public; the source code link
+      `https://github.com/zeynepucuncuoglu/wishsylva` returns HTTP 200).
 - [ ] After it is public, optionally: protect `main` (no force pushes or
       deletion) and enable private vulnerability reporting (then mention
       it in SECURITY.md). Consider disabling Actions and Projects while
@@ -448,17 +460,20 @@ Checks on the live URL (2026-12-16, desktop Chrome and curl):
 
 ## 7. Real-device verification (on staging)
 
-- [ ] DEVICE_TESTING.md, every section, on every listed device/browser.
-- [ ] HEIC: native decoding in Safari on a real iPhone and Mac; the
+Reported by the operator on 2026-12-17: the real-device tests were
+completed successfully.
+
+- [x] DEVICE_TESTING.md, every section, on every listed device/browser.
+- [x] HEIC: native decoding in Safari on a real iPhone and Mac; the
       explanatory message in Chrome, Firefox and Edge.
-- [ ] Device picker: search, brand filters, Custom size, keyboard, and a
+- [x] Device picker: search, brand filters, Custom size, keyboard, and a
       short viewport / 200% zoom; only the list scrolls.
-- [ ] New projects start with no device; restored projects keep theirs.
-- [ ] Exported PNG matches the chosen device resolution exactly and has
+- [x] New projects start with no device; restored projects keep theirs.
+- [x] Exported PNG matches the chosen device resolution exactly and has
       no frame, cutout or controls; set it as the wallpaper.
-- [ ] Memory on an older iPhone: 50 large photos placed, then export at
+- [x] Memory on an older iPhone: 50 large photos placed, then export at
       the largest registry size (1440 × 3200) and the largest custom size.
-- [ ] VoiceOver pass (iOS and macOS) of the welcome page, dialogs, legal
+- [x] VoiceOver pass (iOS and macOS) of the welcome page, dialogs, legal
       pages and recovery screen.
 
 ## 8. Production launch (needs approval)

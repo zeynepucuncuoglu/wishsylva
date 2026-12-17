@@ -103,8 +103,10 @@ copy at `public/legal/GPL-3.0.txt`, checked by a test). The forest background is
 AI-generated artwork with separate terms (`ARTWORK-TERMS.md`): never
 describe it as covered by the GPL or claim exclusive copyright in it.
 ZezeBuilds is the individual developer's public pseudonym, not a company
-or legal entity: never present it as one, and never add the developer's
-legal name to the repository or the app. `public/legal/ARTWORK-TERMS.txt`
+or legal entity: never present it as one. The developer's legal name
+appears only as the operator identification in the privacy policy
+(`operatorIdentification` in `src/features/legal/siteInfo.ts`, approved by
+the developer); never add it anywhere else in the repository or the app. `public/legal/ARTWORK-TERMS.txt`
 must stay an identical copy of `ARTWORK-TERMS.md` (checked by a test).
 
 ## Commands

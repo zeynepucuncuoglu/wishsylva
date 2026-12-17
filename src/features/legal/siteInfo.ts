@@ -7,11 +7,13 @@ export const PLACEHOLDER = 'TO BE PROVIDED';
 
 export const SITE_INFO = {
     /**
-     * Legal identification of the operator required by privacy law (KVKK,
-     * GDPR), if any, beyond the pseudonym. Unresolved pending legal review:
-     * a pseudonym does not by itself satisfy these requirements.
+     * Identity of the operator for privacy law (KVKK Article 10(1)(a), GDPR
+     * Article 13(1)(a)). The developer approved publishing their legal name
+     * here, and only here, on 2026-12-17. Shown after
+     * "Operator identification: ".
      */
-    operatorIdentification: `[${PLACEHOLDER}: legal operator identification, pending legal review]`,
+    operatorIdentification:
+        'Zeynep Göksu Üçüncüoğlu, the individual developer who operates Wishsylva and publishes it as ZezeBuilds',
     /**
      * Public pseudonym of the individual developer and operator. Not a
      * registered company or separate legal entity: never present it as one.
@@ -26,8 +28,8 @@ export const SITE_INFO = {
      * applies, GDPR Chapter V). Unresolved pending legal review.
      */
     transferMechanism: `[${PLACEHOLDER}: transfer mechanism, pending legal review]`,
-    /** Date the privacy policy takes effect, e.g. "1 February 2027". */
-    privacyEffectiveDate: `[${PLACEHOLDER}: effective date]`,
+    /** Date the privacy policy takes effect (its publication date). */
+    privacyEffectiveDate: '17 December 2026',
     /** Public source code repository. */
     sourceCodeUrl: 'https://github.com/zeynepucuncuoglu/wishsylva',
     /** Wishsylva's own license (the LICENSE file). */
